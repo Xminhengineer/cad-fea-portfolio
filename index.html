@@ -99,6 +99,20 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
+
+    #lightboxStage {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #lightboxImg {
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.12s ease-out;
+    }
+    #lightboxStage.is-dragging #lightboxImg {
+      transition: none;
+    }
   </style>
 </head>
 
@@ -140,11 +154,11 @@
           </button>
           <button id="themeToggle" type="button" aria-label="Toggle color theme"
             class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-sky-900/40 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">
-            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
             </svg>
-            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
@@ -622,17 +636,17 @@
   </footer>
 
   <!-- Project Details Modal -->
-  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-slate-950/70"></div>
-    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1e293b] shadow-2xl ring-1 ring-slate-200 dark:ring-slate-700/60">
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-slate-950/75"></div>
+    <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1e293b] shadow-2xl ring-1 ring-slate-200 dark:ring-slate-700/60">
       <!-- Modal Header -->
-      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 sm:px-8 py-5 bg-white/95 dark:bg-[#1e293b]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700/60">
+      <div class="sticky top-0 z-20 flex items-start justify-between gap-4 px-5 sm:px-8 py-4 bg-white/95 dark:bg-[#1e293b]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700/60">
         <div class="text-left">
-          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
             <span id="modalCode" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8]"></span>
             <span id="modalDate" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
           </div>
-          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+          <h3 id="modalTitle" class="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
         </div>
         <button id="modalCloseBtn" type="button" aria-label="Close modal"
           class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0">
@@ -644,39 +658,131 @@
       </div>
 
       <!-- Modal Body -->
-      <div class="px-6 sm:px-8 py-6 space-y-6 text-left">
+      <div class="px-5 sm:px-8 py-6 space-y-6 text-left">
+        <!-- Gallery Category Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="modalGalleryTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter gallery views"></div>
+          <button id="zoomFullscreenBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] hover:bg-sky-100 dark:hover:bg-sky-500/20 transition-colors shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span data-i18n="modal.zoomBtn">Zoom Fullscreen</span>
+          </button>
+        </div>
+
         <!-- Active Gallery Image -->
         <div>
-          <div id="modalImageFrame" class="rounded-xl overflow-hidden bg-white ring-1 ring-slate-200 dark:ring-slate-700/60 aspect-[16/9] flex items-center justify-center p-2">
-            <img id="modalMainImg" src="" alt="" class="w-full h-full object-contain" />
+          <div id="modalImageFrame" class="relative group rounded-xl overflow-hidden bg-white ring-1 ring-slate-200 dark:ring-slate-700/60 aspect-[16/9] flex items-center justify-center p-2">
+            <img id="modalMainImg" src="" alt="" class="w-full h-full object-contain cursor-zoom-in select-none" />
+
+            <!-- Prev / Next Overlay Arrows -->
+            <button id="modalPrevBtn" type="button" aria-label="Previous image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-900/65 text-white hover:bg-slate-900/90 backdrop-blur-sm transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button id="modalNextBtn" type="button" aria-label="Next image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-9 h-9 rounded-full bg-slate-900/65 text-white hover:bg-slate-900/90 backdrop-blur-sm transition-all opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+
+            <!-- Counter & Hint Badge -->
+            <span id="modalCounter" class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-900/70 text-white backdrop-blur-sm"></span>
+            <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-900/70 text-white backdrop-blur-sm flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+              <span data-i18n="modal.clickZoom">Click image to zoom</span>
+            </span>
           </div>
           <p id="modalImgCaption" class="mt-2.5 text-xs text-slate-500 dark:text-slate-400"></p>
 
-          <!-- Thumbnail Tabs -->
-          <div id="modalThumbs" class="mt-3 grid grid-cols-3 gap-3"></div>
+          <!-- Thumbnail Strip -->
+          <div id="modalThumbs" class="mt-3 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
         </div>
-
-        <!-- Tags -->
-        <div id="modalTags" class="flex flex-wrap gap-2"></div>
 
         <!-- Key Metrics Grid -->
         <div>
-          <h4 data-i18n="modal.metricsTitle" class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Key Engineering Results</h4>
-          <div id="modalMetrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <h4 data-i18n="modal.metricsTitle" class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Key Results</h4>
+          <div id="modalMetrics" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
         </div>
 
-        <!-- Overview & Deliverables -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-          <div>
-            <h4 data-i18n="modal.overviewTitle" class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Overview &amp; Method</h4>
-            <p id="modalOverview" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left"></p>
-          </div>
-          <div>
-            <h4 data-i18n="modal.deliverablesTitle" class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Deliverables</h4>
-            <ul id="modalDeliverables" class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300"></ul>
-          </div>
+        <!-- Concise Dimensions & Setup / Boundary Conditions -->
+        <div>
+          <h4 data-i18n="modal.specsTitle" class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Dimensions, Mesh &amp; Boundary Conditions</h4>
+          <div id="modalSpecs" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Downloadable 3D & 2D Files -->
+        <div>
+          <h4 data-i18n="modal.filesTitle" class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">3D Models &amp; 2D Drawings</h4>
+          <div id="modalFiles" class="flex flex-wrap gap-2.5"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Interactive Zoom Lightbox -->
+  <div id="imageLightbox" class="hidden fixed inset-0 z-[60] flex flex-col bg-slate-950/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Fullscreen image viewer">
+    <!-- Top Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-slate-900/80 border-b border-slate-800">
+      <div class="min-w-0 flex items-center gap-3">
+        <span id="lightboxCounter" class="text-xs font-mono font-semibold px-2 py-1 rounded bg-sky-500/20 text-sky-300 shrink-0"></span>
+        <p id="lightboxCaption" class="text-xs sm:text-sm text-slate-200 truncate"></p>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="lbZoomOut" type="button" aria-label="Zoom out"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors text-base font-bold">−</button>
+        <span id="lbZoomLabel" class="min-w-[3.25rem] text-center text-xs font-mono font-semibold text-slate-200">100%</span>
+        <button id="lbZoomIn" type="button" aria-label="Zoom in"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors text-base font-bold">+</button>
+        <button id="lbReset" type="button"
+          class="px-2.5 h-8 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors text-xs font-semibold">
+          <span data-i18n="lb.reset">Fit / Reset</span>
+        </button>
+        <button id="lbClose" type="button" aria-label="Close fullscreen view"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-800 text-slate-200 hover:bg-red-600/80 hover:text-white transition-colors ml-1">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Stage -->
+    <div id="lightboxStage" class="relative flex-1 flex items-center justify-center overflow-hidden p-4 cursor-zoom-in">
+      <img id="lightboxImg" src="" alt="" draggable="false"
+        class="max-w-full max-h-full object-contain rounded-lg shadow-2xl" />
+
+      <button id="lbPrev" type="button" aria-label="Previous image"
+        class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-slate-900/80 text-white hover:bg-sky-500/80 ring-1 ring-white/15 transition-colors">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button id="lbNext" type="button" aria-label="Next image"
+        class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-slate-900/80 text-white hover:bg-sky-500/80 ring-1 ring-white/15 transition-colors">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Hint Footer -->
+    <div class="px-4 py-2 text-center text-[11px] font-mono text-slate-400 bg-slate-900/60 border-t border-slate-800/80">
+      <span data-i18n="lb.hint">Scroll / double-click to zoom · Drag to pan · ← → switch image · Esc close</span>
     </div>
   </div>
 
@@ -739,9 +845,17 @@
           'contact.title': 'Contact',
           'contact.copy': 'Copy',
           'footer.role': 'Mechanical CAD & ANSYS FEA Engineer',
-          'modal.metricsTitle': 'Key Engineering Results',
-          'modal.overviewTitle': 'Overview & Method',
-          'modal.deliverablesTitle': 'Deliverables',
+          'modal.zoomBtn': 'Zoom Fullscreen',
+          'modal.clickZoom': 'Click image to zoom',
+          'modal.metricsTitle': 'Key Results',
+          'modal.specsTitle': 'Dimensions, Mesh & Boundary Conditions',
+          'modal.filesTitle': '3D Models & 2D Drawings',
+          'tab.all': 'All',
+          'tab.cad3d': '3D CAD',
+          'tab.cad2d': '2D Drawings',
+          'tab.ansys': 'ANSYS FEA',
+          'lb.reset': 'Fit / Reset',
+          'lb.hint': 'Scroll / double-click to zoom · Drag to pan · ← → switch image · Esc close',
           'toast.email': 'Email copied to clipboard',
           'toast.cswp': 'CSWP Credential ID copied'
         },
@@ -796,9 +910,17 @@
           'contact.title': 'Liên hệ',
           'contact.copy': 'Sao chép',
           'footer.role': 'Kỹ sư CAD Cơ khí & Mô phỏng ANSYS FEA',
-          'modal.metricsTitle': 'Kết quả kỹ thuật chính',
-          'modal.overviewTitle': 'Tổng quan & Phương pháp',
-          'modal.deliverablesTitle': 'Sản phẩm bàn giao',
+          'modal.zoomBtn': 'Phóng to toàn màn hình',
+          'modal.clickZoom': 'Bấm vào ảnh để phóng to',
+          'modal.metricsTitle': 'Kết quả chính',
+          'modal.specsTitle': 'Kích thước, Lưới & Điều kiện biên',
+          'modal.filesTitle': 'File mô hình 3D & Bản vẽ 2D',
+          'tab.all': 'Tất cả',
+          'tab.cad3d': '3D CAD',
+          'tab.cad2d': 'Bản vẽ 2D',
+          'tab.ansys': 'ANSYS FEA',
+          'lb.reset': 'Vừa màn hình',
+          'lb.hint': 'Lăn chuột / nhấp đúp để zoom · Kéo để di chuyển · ← → đổi ảnh · Esc đóng',
           'toast.email': 'Đã sao chép email',
           'toast.cswp': 'Đã sao chép mã chứng chỉ CSWP'
         }
@@ -816,51 +938,44 @@
             vi: 'Khung đỡ động cơ kết cấu hàn công nghiệp'
           },
           summary: {
-            en: 'Welded steel motor mounting frame with complete ISO 7200/5457 manufacturing drawings and BOM (7/7 gates PASS). Rev 3 tuned Elastomer 90A isolators cut 50 Hz vibration by 62.0% while clearing the 40–60 Hz resonance band.',
-            vi: 'Khung đỡ động cơ kết cấu thép hàn kèm bản vẽ chế tạo ISO 7200/5457 và BOM (đạt 7/7 cổng QA). Phiên bản Rev 3 dùng gối Elastomer 90A giúp giảm 62.0% biên độ rung tại 50 Hz và thoát hoàn toàn dải cộng hưởng 40–60 Hz.'
+            en: 'Welded steel motor frame with native ANSYS static, modal, harmonic (50 Hz), and buckling results plus ISO 2D drawings & BOM. Rev 3 Elastomer 90A isolators cut 50 Hz vibration by 62.0% and clear the 40–60 Hz resonance band.',
+            vi: 'Khung đỡ động cơ thép hàn đầy đủ kết quả ANSYS tĩnh, modal, harmonic (50 Hz), buckling kèm bản vẽ ISO 2D & BOM. Phiên bản Rev 3 dùng gối Elastomer 90A giảm 62.0% rung tại 50 Hz và thoát dải cộng hưởng 40–60 Hz.'
           },
           cover: './assets/p02_frame.png',
           gallery: [
-            {
-              src: './assets/p02_frame.png',
-              bg: 'light',
-              caption: { en: 'Isometric 3D CAD assembly — opaque steel frame & elastomer isolators', vi: 'Phối cảnh 3D cụm khung thép hàn và 4 gối đàn hồi' }
-            },
-            {
-              src: './assets/p02_frf.png',
-              bg: 'dark',
-              caption: { en: 'Harmonic FRF comparison (10–120 Hz, MAPDL /POST26, ζ = 0.02)', vi: 'Biểu đồ FRF điều hòa (10–120 Hz, MAPDL /POST26, ζ = 0.02)' }
-            },
-            {
-              src: './assets/p02_drawing.png',
-              bg: 'light',
-              caption: { en: 'DRW-201 weldment drawing — ISO 7200/5457 A3, GD&T & weld symbols', vi: 'Bản vẽ chế tạo DRW-201 — ISO 7200/5457 A3, GD&T & ký hiệu hàn' }
-            }
+            { src: './assets/p02_frame.png', group: 'cad3d', bg: 'white', label: { en: 'Isometric 3D', vi: '3D Isometric' }, caption: { en: '3D Assembly — 520 × 380 × 160 mm steel frame & 4× Elastomer 90A pads', vi: 'Cụm 3D — 520 × 380 × 160 mm, khung thép & 4 gối Elastomer 90A' } },
+            { src: './assets/p02_exploded.png', group: 'cad3d', bg: 'white', label: { en: 'Exploded 3D', vi: '3D Tách lớp' }, caption: { en: 'Exploded view — upper welded frame, 4× isolators, lower base skid', vi: 'Tách lớp — khung trên, 4 gối đàn hồi, đế thép dưới' } },
+            { src: './assets/p02_underside.png', group: 'cad3d', bg: 'white', label: { en: 'Ribs & Gussets', vi: 'Gân & Ke góc' }, caption: { en: 'Underside view — 2× ribs (8×50 mm) & 4× corner gussets (40×40×8 mm)', vi: 'Góc nhìn đáy — 2 gân dọc (8×50 mm) & 4 ke góc (40×40×8 mm)' } },
+            { src: './assets/p02_drawing.png', group: 'cad2d', bg: 'white', label: { en: 'DRW-201 Weldment', vi: 'DRW-201 Chế tạo' }, caption: { en: 'DRW-201 — ISO 7200/5457 A3, 460×320×123 mm, GD&T & weld a5', vi: 'DRW-201 — ISO 7200/5457 A3, 460×320×123 mm, GD&T & mối hàn a5' } },
+            { src: './assets/p02_drw000.png', group: 'cad2d', bg: 'white', label: { en: 'DRW-000 BOM', vi: 'DRW-000 Lắp & BOM' }, caption: { en: 'DRW-000 — Assembly drawing (520×380×160 mm) with balloons & BOM', vi: 'DRW-000 — Bản vẽ lắp (520×380×160 mm) kèm Balloon & BOM' } },
+            { src: './assets/p02_mesh.png', group: 'ansys', bg: 'ansys', label: { en: 'Mesh 47.6k', vi: 'Lưới 47.6k' }, caption: { en: 'ANSYS Mesh — SHELL181 (6 mm) + SOLID186 pads (5 mm), 47,626 nodes, Max Skew 0.607', vi: 'Lưới ANSYS — SHELL181 (6 mm) + SOLID186 (5 mm), 47,626 nút, Max Skew 0.607' } },
+            { src: './assets/p02_static_stress.png', group: 'ansys', bg: 'ansys', label: { en: 'Static Stress', vi: 'Ứng suất tĩnh' }, caption: { en: 'Static Structural — von-Mises stress 29.51 MPa max (Sy = 250 MPa)', vi: 'Static Structural — ứng suất von-Mises cực đại 29.51 MPa (Sy = 250 MPa)' } },
+            { src: './assets/p02_static_def.png', group: 'ansys', bg: 'ansys', label: { en: 'Static Def', vi: 'Chuyển vị tĩnh' }, caption: { en: 'Static Structural — total deformation 0.402 mm max (Rev 3)', vi: 'Static Structural — tổng chuyển vị cực đại 0.402 mm (Rev 3)' } },
+            { src: './assets/p02_modal.png', group: 'ansys', bg: 'ansys', label: { en: 'Modal 77.7 Hz', vi: 'Modal 77.7 Hz' }, caption: { en: 'Modal Mode 4 — 77.68 Hz bounce/torsion (40–60 Hz band completely cleared)', vi: 'Modal Mode 4 — 77.68 Hz (dải cấm 40–60 Hz hoàn toàn trống)' } },
+            { src: './assets/p02_harm50_def.png', group: 'ansys', bg: 'ansys', label: { en: 'Harmonic Def', vi: 'Rung 50 Hz' }, caption: { en: 'Harmonic 50 Hz (ζ = 0.02) — orbital amp 0.1012 mm (-62.0% vs Rev 1)', vi: 'Harmonic 50 Hz (ζ = 0.02) — biên độ quỹ đạo 0.1012 mm (-62.0% so với Rev 1)' } },
+            { src: './assets/p02_harm50_stress.png', group: 'ansys', bg: 'ansys', label: { en: 'Harmonic Stress', vi: 'Ứng suất 50 Hz' }, caption: { en: 'Harmonic 50 Hz — dynamic von-Mises stress 7.58 MPa max (≤ 40 MPa)', vi: 'Harmonic 50 Hz — ứng suất động cực đại 7.58 MPa (≤ 40 MPa)' } },
+            { src: './assets/p02_buckling.png', group: 'ansys', bg: 'ansys', label: { en: 'Buckling LM1', vi: 'Buckling LM1' }, caption: { en: 'Eigenvalue Buckling — Mode 1 load multiplier LM1 = 39.74 (target ≥ 5.0)', vi: 'Eigenvalue Buckling — hệ số mất ổn định LM1 = 39.74 (mục tiêu ≥ 5.0)' } }
           ],
           metrics: [
             { label: { en: '50 Hz Vibration', vi: 'Rung tại 50 Hz' }, value: '-62.0%', sub: '0.2664 → 0.1012 mm' },
-            { label: { en: 'Dynamic Stress', vi: 'Ứng suất động 50 Hz' }, value: '7.58 MPa', sub: 'Target ≤ 40 MPa' },
-            { label: { en: 'Buckling Factor', vi: 'Hệ số ổn định LM1' }, value: 'LM1 = 39.74', sub: 'Target ≥ 5.0' },
+            { label: { en: 'Dynamic Stress', vi: 'Ứng suất động 50 Hz' }, value: '7.58 MPa', sub: 'Static: 29.51 MPa' },
+            { label: { en: 'Buckling Factor', vi: 'Hệ số ổn định' }, value: 'LM1 = 39.74', sub: 'Target ≥ 5.0' },
             { label: { en: 'Resonance Band', vi: 'Dải 40–60 Hz' }, value: 'Cleared', sub: '28.1 → 72.7 Hz' }
           ],
-          overview: {
-            en: 'Midsurface shell + hex solid model (47,626 nodes, 0.0168% Medium-to-Fine modal convergence) combining pre-stressed modal, harmonic response (3,000 RPM / 50 Hz), and linear buckling checks. Upgrading from 60A to Elastomer 90A (Rev 3) eliminated the 40–60 Hz resonance risk without increasing steel mass.',
-            vi: 'Mô hình ghép SHELL181 + SOLID186 (47,626 nút, hội tụ modal 0.0168% Medium→Fine) thực hiện đồng thời phân tích modal ứng suất trước, harmonic tại 3,000 RPM (50 Hz) và mất ổn định tuyến tính. Nâng cấp gối lên Elastomer 90A (Rev 3) giúp tránh cộng hưởng kép trong dải 40–60 Hz mà không tăng khối lượng thép.'
-          },
-          deliverables: {
-            en: [
-              'SOLIDWORKS 2024 parametric assembly & AP214 STEP export',
-              'ANSYS Workbench/MAPDL modal, FRF & buckling report',
-              'ISO 7200/5457 A3 drawings DRW-201 & DRW-000 with BOM (7/7 gates PASS)',
-              'Independent Python analytical dynamics cross-check'
-            ],
-            vi: [
-              'Cụm lắp ráp tham số SOLIDWORKS 2024 & file STEP AP214',
-              'Báo cáo modal, FRF điều hòa & buckling trên ANSYS Workbench/MAPDL',
-              'Bản vẽ A3 chuẩn ISO 7200/5457 (DRW-201 & DRW-000 kèm BOM, 7/7 gates PASS)',
-              'Script Python kiểm chứng giải tích động lực học độc lập'
-            ]
-          }
+          specs: [
+            { k: { en: 'Dimensions (mm)', vi: 'Kích thước chính (mm)' }, v: { en: 'Assembly 520 × 380 × 160 · Frame 460 × 320 × 123 (t = 8) · Base 520 × 380 × 12', vi: 'Tổng 520 × 380 × 160 · Khung 460 × 320 × 123 (t = 8) · Đế 520 × 380 × 12' } },
+            { k: { en: 'Stiffeners & Holes', vi: 'Gân tăng cứng & Lỗ' }, v: { en: '2× ribs 8×50 · 4× gussets 40×40×8 · Motor 220×180 (4× Ø13) · Foot 380×240 (4× Ø11)', vi: '2 gân 8×50 · 4 ke 40×40×8 · Động cơ 220×180 (4× Ø13) · Chân 380×240 (4× Ø11)' } },
+            { k: { en: 'Material & Mass', vi: 'Vật liệu & Khối lượng' }, v: { en: 'ASTM A36 (Frame 18.89 kg, Base 18.61 kg) + 4× Elastomer 90A (E = 30 MPa, ν = 0.45)', vi: 'Thép ASTM A36 (Khung 18.89 kg, Đế 18.61 kg) + 4× Elastomer 90A (E = 30 MPa)' } },
+            { k: { en: 'Mesh Quality', vi: 'Lưới phần tử' }, v: { en: 'SHELL181 + SOLID186 · 47,626 nodes / 13,060 elems · Max Skew 0.607 · Min OQ 0.668', vi: 'SHELL181 + SOLID186 · 47,626 nút / 13,060 phần tử · Skew 0.607 · OQ 0.668' } },
+            { k: { en: 'Boundary Conditions', vi: 'Điều kiện biên (BC)' }, v: { en: 'Fixed base underside · Bonded (MPC) gussets & pads (Pinball 12 mm) · DMPRAT = 0.02', vi: 'Ngàm đáy đế · Bonded (MPC) ke góc & gối (Pinball 12 mm) · Cản DMPRAT = 0.02' } },
+            { k: { en: 'Loads (Static + 50 Hz)', vi: 'Tải trọng' }, v: { en: 'Motor mass 38 kg (+140 mm) · g (−Y) · Belt −1,500 N · Unbalance Fh = 592.2 N @ 50 Hz', vi: 'Khối lượng 38 kg (+140 mm) · g (−Y) · Dây đai −1,500 N · Lực ly tâm 592.2 N @ 50 Hz' } }
+          ],
+          files: [
+            { type: 'STEP', size: '184 KB', href: './assets/files/P02_Motor_Mounting_Frame_Rev2.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
+            { type: 'PDF', size: '85 KB', href: './assets/files/P02_DRW-201_Upper_Frame_Weldment.pdf', download: false, label: { en: 'DRW-201 Weldment', vi: 'Bản vẽ DRW-201' } },
+            { type: 'PDF', size: '58 KB', href: './assets/files/P02_DRW-000_Frame_Assembly_BOM.pdf', download: false, label: { en: 'DRW-000 Assembly BOM', vi: 'Bản vẽ lắp DRW-000' } },
+            { type: 'PNG', size: '502 KB', href: './assets/p02_drawing.png', download: false, label: { en: 'DRW-201 (300 DPI)', vi: 'DRW-201 (300 DPI)' } }
+          ]
         },
         {
           id: 'p01',
@@ -873,51 +988,43 @@
             vi: 'Giá đỡ công-xôn mặt bích ghép bu-lông'
           },
           summary: {
-            en: 'Parametric bolted flange bracket featuring ISO 2D manufacturing and assembly drawings (6/6 gates PASS). Linear/nonlinear contact FEA and 3-level mesh convergence validated the Rev 3 gusseted redesign.',
-            vi: 'Giá đỡ công-xôn mặt bích tham số kèm bộ bản vẽ chế tạo & lắp ráp ISO 2D (đạt 6/6 cổng QA). Phân tích tiếp xúc ghép bu-lông và khảo sát hội tụ lưới 3 mức kiểm chứng phương án gia cường Rev 3.'
+            en: 'Parametric bolted flange bracket with native ANSYS boundary conditions, mesh, stress, deformation, safety factor, and contact results. ISO A3 2D drawings + BOM (6/6 gates PASS) and 3-level mesh convergence validate Rev 3.',
+            vi: 'Giá đỡ công-xôn mặt bích tham số kèm đầy đủ ảnh ANSYS điều kiện biên, lưới, ứng suất, chuyển vị, hệ số an toàn và tiếp xúc. Bản vẽ ISO A3 + BOM (6/6 gates PASS) và hội tụ lưới 3 mức kiểm chứng thiết kế Rev 3.'
           },
           cover: './assets/p01_bracket.png',
           gallery: [
-            {
-              src: './assets/p01_bracket.png',
-              bg: 'light',
-              caption: { en: 'Isometric 3D CAD — Rev 3 gusseted cantilever bracket (L = 115 mm, R12)', vi: 'Phối cảnh 3D Rev 3 — gân tam giác L = 115 mm, góc lượn R12' }
-            },
-            {
-              src: './assets/p01_stress.png',
-              bg: 'dark',
-              caption: { en: 'von-Mises stress comparison — Rev 1 baseline vs. Rev 3 optimized', vi: 'So sánh ứng suất von-Mises — Rev 1 ban đầu và Rev 3 tối ưu' }
-            },
-            {
-              src: './assets/p01_drawing.png',
-              bg: 'light',
-              caption: { en: 'DRW-101 manufacturing drawing — ISO A3, GD&T & Detail B (2:1)', vi: 'Bản vẽ chế tạo DRW-101 — ISO A3, GD&T & Detail B (2:1)' }
-            }
+            { src: './assets/p01_bracket.png', group: 'cad3d', bg: 'white', label: { en: 'Isometric 3D', vi: '3D Isometric' }, caption: { en: '3D Assembly — Rev 3 gusseted bracket (L = 115 mm, R12) on base plate', vi: 'Cụm 3D — giá đỡ Rev 3 (gân L = 115 mm, bo R12) trên bản đế' } },
+            { src: './assets/p01_exploded.png', group: 'cad3d', bg: 'white', label: { en: 'Exploded 3D', vi: '3D Tách lớp' }, caption: { en: 'Exploded view — 18 components (bracket, base, 4× M10 bolts, washers, nuts)', vi: 'Tách lớp — 18 chi tiết (giá đỡ, bản đế, 4 bu-lông M10, long đền, đai ốc)' } },
+            { src: './assets/p01_section.png', group: 'cad3d', bg: 'white', label: { en: 'Section 3D', vi: 'Mặt cắt 3D' }, caption: { en: '3D Section cutaway through symmetry plane (X = 0)', vi: 'Mặt cắt 3D qua mặt phẳng đối xứng (X = 0)' } },
+            { src: './assets/p01_drawing.png', group: 'cad2d', bg: 'white', label: { en: 'DRW-101 Rev 3', vi: 'DRW-101 Rev 3' }, caption: { en: 'DRW-101 — ISO A3, 140×140 flange, 180 mm reach, Ø25 H7, Detail B (2:1)', vi: 'DRW-101 — ISO A3, bích 140×140, vươn 180 mm, Ø25 H7, Detail B (2:1)' } },
+            { src: './assets/p01_drw000.png', group: 'cad2d', bg: 'white', label: { en: 'DRW-000 BOM', vi: 'DRW-000 Lắp & BOM' }, caption: { en: 'DRW-000 — Assembly drawing (200×200×204 mm) with 5 balloons & BOM', vi: 'DRW-000 — Bản vẽ lắp (200×200×204 mm) kèm 5 Balloon & BOM' } },
+            { src: './assets/p01_bc.png', group: 'ansys', bg: 'ansys', label: { en: 'Boundary Cond.', vi: 'Điều kiện biên' }, caption: { en: 'BC & Loads — Fixed perimeter, 4× 24 kN bolt pretension, Remote Force at Z=180 mm', vi: 'Điều kiện biên — Ngàm chu vi đế, siết 4× 24 kN, Remote Force tại Z=180 mm' } },
+            { src: './assets/p01_mesh.png', group: 'ansys', bg: 'ansys', label: { en: 'Mesh 103.4k', vi: 'Lưới 103.4k' }, caption: { en: 'ANSYS Mesh — MultiZone 8 mm base + Tet10 bracket, 103,447 nodes, Max Skew 0.839', vi: 'Lưới ANSYS — Đế MultiZone 8 mm + giá đỡ Tet10, 103,447 nút, Skew 0.839' } },
+            { src: './assets/p01_stress.png', group: 'ansys', bg: 'ansys', label: { en: 'von-Mises Stress', vi: 'Ứng suất vM' }, caption: { en: 'von-Mises Stress (Rev 3) — Arm: 111.8 MPa (SF 2.24) · Hole edge: 127.8 MPa', vi: 'Ứng suất von-Mises (Rev 3) — Nhánh gân: 111.8 MPa · Mép lỗ: 127.8 MPa' } },
+            { src: './assets/p01_def.png', group: 'ansys', bg: 'ansys', label: { en: 'Deformation', vi: 'Chuyển vị' }, caption: { en: 'Total Deformation (Rev 3) — 0.3056 mm max (-78.1% vs Rev 1)', vi: 'Tổng chuyển vị (Rev 3) — cực đại 0.3056 mm (-78.1% so với Rev 1)' } },
+            { src: './assets/p01_sf.png', group: 'ansys', bg: 'ansys', label: { en: 'Safety Factor', vi: 'Hệ số an toàn' }, caption: { en: 'Safety Factor (Sy = 250 MPa) — Arm SF = 2.24 · Hole edge min SF = 1.96', vi: 'Hệ số an toàn (Sy = 250 MPa) — Nhánh SF = 2.24 · Mép lỗ min SF = 1.96' } },
+            { src: './assets/p01_contact.png', group: 'ansys', bg: 'ansys', label: { en: 'Contact Pressure', vi: 'Áp suất tiếp xúc' }, caption: { en: 'Flange Contact (Z = 0, μ = 0.20) — 32.08 MPa max pressure, 0.000 mm max gap', vi: 'Tiếp xúc mặt bích (Z = 0, μ = 0.20) — áp suất 32.08 MPa, hở 0.000 mm' } }
           ],
           metrics: [
-            { label: { en: 'Arm Peak Stress', vi: 'Ứng suất nhánh gân' }, value: '111.8 MPa', sub: 'SF = 2.24 (-57.8%)' },
+            { label: { en: 'Arm Peak Stress', vi: 'Ứng suất nhánh gân' }, value: '111.8 MPa', sub: 'SF = 2.24 (Hole: 127.8)' },
             { label: { en: 'Max Deflection', vi: 'Chuyển vị cực đại' }, value: '0.306 mm', sub: '-78.1% vs. Rev 1' },
-            { label: { en: 'Flange Gap / Bolt', vi: 'Hở mặt bích / Tải' }, value: '0.000 mm', sub: '69.3% proof load' },
+            { label: { en: 'Flange Gap', vi: 'Khe hở mặt bích' }, value: '0.000 mm', sub: 'Bolt: 69.3% proof' },
             { label: { en: 'Mesh Study', vi: 'Khảo sát lưới' }, value: '3 Levels', sub: '35.2k → 105.3k nodes' }
           ],
-          overview: {
-            en: 'Non-linear Augmented Lagrange flange contact model with 4 preloaded M10 Class 8.8 bolts (24 kN preload each) and ASTM A36 steel bracket. Extending the gusset to 115 mm with R12 root fillets reduced cantilever stress to 111.8 MPa (127.8 MPa local bolt-hole edge) with < 0.5% static equilibrium error.',
-            vi: 'Mô hình tiếp xúc phi tuyến Augmented Lagrange với 4 bu-lông M10 cấp bền 8.8 (lực siết trước 24 kN/bu-lông) và giá đỡ thép ASTM A36. Mở rộng gân lên 115 mm kèm góc lượn R12 giảm ứng suất nhánh công-xôn còn 111.8 MPa (cục bộ mép lỗ bu-lông 127.8 MPa), sai số cân bằng phản lực < 0.5%.'
-          },
-          deliverables: {
-            en: [
-              'Rev 1–Rev 3 parametric SOLIDWORKS parts, assembly & AP214 STEP',
-              '3-level mesh convergence study & Shigley/VDI 2230 bolt check',
-              'MAPDL /POST1 BEAM188 bolt axial force extraction',
-              'ISO A3 drawings DRW-101 & DRW-000 with BOM (6/6 gates PASS)'
-            ],
-            vi: [
-              'Chi tiết & cụm lắp ráp tham số SOLIDWORKS (Rev 1–3) + STEP AP214',
-              'Khảo sát hội tụ lưới 3 mức & kiểm toán độ cứng bu-lông Shigley/VDI 2230',
-              'Trích xuất lực dọc trục bu-lông bằng MAPDL /POST1 BEAM188',
-              'Bản vẽ A3 chuẩn ISO (DRW-101 & DRW-000 kèm BOM, 6/6 gates PASS)'
-            ]
-          }
+          specs: [
+            { k: { en: 'Dimensions (mm)', vi: 'Kích thước chính (mm)' }, v: { en: 'Flange 140 × 140 × 16 · Holes 90 × 90 (4× Ø11) · Reach 180 · Boss Ø46 / Ø25 H7', vi: 'Bích 140 × 140 × 16 · Lỗ 90 × 90 (4× Ø11) · Vươn 180 · Ổ chốt Ø46 / Ø25 H7' } },
+            { k: { en: 'Rev 3 Geometry', vi: 'Gia cường Rev 3' }, v: { en: 'Gusset L = 115 mm · Root fillets R12 · Assembly envelope 200 × 200 × 204 mm', vi: 'Gân tam giác L = 115 mm · Bo chân R12 · Bao cụm 200 × 200 × 204 mm' } },
+            { k: { en: 'Material & Mass', vi: 'Vật liệu & Khối lượng' }, v: { en: 'ASTM A36 (Bracket 4.48 kg, Base 7.44 kg) · 4× M10×55 ISO 898-1 Class 8.8', vi: 'Thép ASTM A36 (Giá 4.48 kg, Đế 7.44 kg) · 4× M10×55 cấp bền 8.8' } },
+            { k: { en: 'Mesh Quality', vi: 'Lưới phần tử' }, v: { en: 'MultiZone 8 mm + Tet10 · 103,447 nodes / 66,203 elems · Max Skew 0.839 · Min OQ 0.161', vi: 'MultiZone 8 mm + Tet10 · 103,447 nút / 66,203 phần tử · Skew 0.839 · OQ 0.161' } },
+            { k: { en: 'Boundary Conditions', vi: 'Điều kiện biên (BC)' }, v: { en: 'Fixed base perimeter · Augmented Lagrange contact at Z = 0 (μ = 0.20)', vi: 'Ngàm chu vi bản đế · Tiếp xúc Augmented Lagrange tại Z = 0 (μ = 0.20)' } },
+            { k: { en: 'Loads (2 Steps)', vi: 'Tải trọng (2 bước)' }, v: { en: 'S1: 4× 24,000 N bolt pretension · S2: F = (+2000, −8000, +1500) N @ (0, 0, 180 mm)', vi: 'B1: Siết 4× 24,000 N · B2: F = (+2000, −8000, +1500) N tại (0, 0, 180 mm)' } }
+          ],
+          files: [
+            { type: 'STEP', size: '274 KB', href: './assets/files/P01_Bolted_Flange_Bracket_Rev3.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
+            { type: 'PDF', size: '63 KB', href: './assets/files/P01_DRW-101_Cantilever_Bracket.pdf', download: false, label: { en: 'DRW-101 Bracket', vi: 'Bản vẽ DRW-101' } },
+            { type: 'PDF', size: '130 KB', href: './assets/files/P01_DRW-000_Assembly_BOM.pdf', download: false, label: { en: 'DRW-000 Assembly BOM', vi: 'Bản vẽ lắp DRW-000' } },
+            { type: 'PNG', size: '626 KB', href: './assets/p01_drawing.png', download: false, label: { en: 'DRW-101 (300 DPI)', vi: 'DRW-101 (300 DPI)' } }
+          ]
         },
         {
           id: 'cc01',
@@ -930,51 +1037,33 @@
             vi: 'Máy hút bụi cầm tay mini'
           },
           summary: {
-            en: 'Reverse-engineered multi-part assembly featuring two interchangeable configurations (suction nozzle and mop base) with zero interference. Delivered with neutral STEP file, exploded view render, and 2D assembly drawing with BOM.',
-            vi: 'Cụm lắp ráp thiết kế ngược nhiều chi tiết với 2 cấu hình thay thế (đầu hút tiêu chuẩn và đế lau kết hợp), đảm bảo zero interference. Bàn giao kèm file STEP, ảnh render tách lớp và bản vẽ lắp 2D có bảng BOM.'
+            en: 'Reverse-engineered multi-part assembly featuring two interchangeable configurations (suction nozzle and mop base) with zero interference. Includes neutral STEP file, exploded/section renders, and 2D assembly drawing with BOM.',
+            vi: 'Cụm lắp ráp thiết kế ngược nhiều chi tiết với 2 cấu hình thay thế (đầu hút tiêu chuẩn và đế lau kết hợp), đảm bảo zero interference. Bàn giao kèm file STEP, ảnh tách lớp/mặt cắt và bản vẽ lắp 2D có bảng BOM.'
           },
           cover: './assets/cc01_vacuum.png',
           gallery: [
-            {
-              src: './assets/cc01_vacuum.png',
-              bg: 'light',
-              caption: { en: 'Isometric assembly render — standard suction nozzle configuration', vi: 'Render Isometric — cấu hình đầu hút tiêu chuẩn' }
-            },
-            {
-              src: './assets/cc01_exploded.png',
-              bg: 'light',
-              caption: { en: 'Exploded view showcasing internal filter & enclosure packaging', vi: 'Hình chiếu bung thể hiện kết cấu lọc và vỏ lắp ráp' }
-            },
-            {
-              src: './assets/cc01_drawing.png',
-              bg: 'light',
-              caption: { en: '2D assembly drawing with auto-balloons and Bill of Materials (BOM)', vi: 'Bản vẽ lắp ráp 2D kèm Balloon và bảng kê vật tư (BOM)' }
-            }
+            { src: './assets/cc01_vacuum.png', group: 'cad3d', bg: 'white', label: { en: 'Nozzle Config', vi: 'Cấu hình đầu hút' }, caption: { en: 'Isometric 3D — standard suction nozzle configuration', vi: 'Phối cảnh 3D — cấu hình đầu hút tiêu chuẩn' } },
+            { src: './assets/cc01_mop.png', group: 'cad3d', bg: 'white', label: { en: 'Mop Base Config', vi: 'Cấu hình đế lau' }, caption: { en: 'Configuration 2 — combined suction nozzle with mop base', vi: 'Cấu hình 2 — đầu hút kết hợp đế lau' } },
+            { src: './assets/cc01_exploded.png', group: 'cad3d', bg: 'white', label: { en: 'Exploded 3D', vi: '3D Tách lớp' }, caption: { en: 'Exploded assembly showcasing internal filter & enclosure parts', vi: 'Hình chiếu bung thể hiện lọc bụi và vỏ lắp ráp' } },
+            { src: './assets/cc01_section.png', group: 'cad3d', bg: 'white', label: { en: 'Section View', vi: 'Mặt cắt dọc' }, caption: { en: 'Section view detailing internal joints, handle, and duct alignment', vi: 'Mặt cắt dọc thể hiện khớp nối, tay cầm và đường hút' } },
+            { src: './assets/cc01_drawing.png', group: 'cad2d', bg: 'white', label: { en: '2D ASM BOM', vi: 'Bản vẽ lắp BOM' }, caption: { en: '2D Assembly drawing (MMGS) with auto-balloons & 20-item BOM', vi: 'Bản vẽ lắp 2D (MMGS) kèm Balloon & bảng kê BOM 20 mục' } }
           ],
           metrics: [
             { label: { en: 'Configurations', vi: 'Cấu hình' }, value: '2 Modes', sub: 'Nozzle & Mop base' },
             { label: { en: 'Interference', vi: 'Va chạm lắp ráp' }, value: '0', sub: 'Clearance verified' },
-            { label: { en: 'Neutral CAD', vi: 'Định dạng trung gian' }, value: 'STEP', sub: 'AP214 export' },
-            { label: { en: 'Documentation', vi: 'Hồ sơ bản vẽ' }, value: '2D + BOM', sub: 'Exploded & Balloon' }
+            { label: { en: 'Neutral CAD', vi: 'Định dạng 3D' }, value: 'STEP', sub: 'AP214 (12.9 MB)' },
+            { label: { en: 'BOM Items', vi: 'Danh mục BOM' }, value: '20 Parts', sub: '2D Assembly + Balloon' }
           ],
-          overview: {
-            en: 'Academic applied CAD project modeling enclosure shells, ergonomic handle, suction duct, swivel joint, locking pins, and internal electrical components with editable feature trees and verified multi-level mates.',
-            vi: 'Đồ án môn CAD ứng dụng dựng mô hình vỏ máy, tay cầm công thái học, ống hút, khớp xoay, chốt khóa và các chi tiết điện bên trong với cây thiết kế tham số chỉnh sửa được và ràng buộc lắp ráp hoàn chỉnh.'
-          },
-          deliverables: {
-            en: [
-              'Full parametric SOLIDWORKS part & dual-configuration assembly files',
-              'Neutral 3D CAD export (.STEP)',
-              'High-resolution Isometric, Exploded & Section View renders',
-              '2D assembly drawing with balloons & BOM'
-            ],
-            vi: [
-              'Bộ file chi tiết & cụm lắp ráp 2 cấu hình SOLIDWORKS tham số',
-              'File CAD 3D trung gian (.STEP)',
-              'Ảnh render độ phân giải cao: Isometric, tách lớp & mặt cắt',
-              'Bản vẽ lắp 2D kèm Balloon đánh số và bảng BOM'
-            ]
-          }
+          specs: [
+            { k: { en: 'Assembly Scope', vi: 'Phạm vi lắp ráp' }, v: { en: 'Enclosure shells, handle, suction duct, mop base, swivel link, pins & filter', vi: 'Vỏ máy, tay cầm, ống hút, đế lau, khớp xoay, chốt khóa & lõi lọc' } },
+            { k: { en: 'Mates & Fit', vi: 'Ràng buộc lắp ghép' }, v: { en: 'Concentric, coincident & limit mates · 0 interferences verified', vi: 'Ràng buộc đồng tâm, tiếp xúc, giới hạn · 0 va chạm' } },
+            { k: { en: 'Software & Units', vi: 'Phần mềm & Đơn vị' }, v: { en: 'SOLIDWORKS 2024 · MMGS (editable parametric feature trees)', vi: 'SOLIDWORKS 2024 · MMGS (cây thiết kế tham số)' } },
+            { k: { en: 'Deliverables', vi: 'Hồ sơ bàn giao' }, v: { en: 'Neutral .STEP AP214 · 4× 3D renders · 2D assembly drawing + BOM', vi: 'File .STEP AP214 · 4 ảnh 3D · Bản vẽ lắp 2D kèm BOM' } }
+          ],
+          files: [
+            { type: 'STEP', size: '12.9 MB', href: './assets/files/CC01_Handheld_Vacuum_Cleaner.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
+            { type: 'PNG', size: '138 KB', href: './assets/cc01_drawing.png', download: false, label: { en: '2D Assembly BOM (PNG)', vi: 'Bản vẽ lắp BOM (PNG)' } }
+          ]
         },
         {
           id: 'cc02',
@@ -987,58 +1076,50 @@
             vi: 'Cơ cấu chấp hành cuối & thanh nối cơ khí'
           },
           summary: {
-            en: 'Compact mechanical linkage mechanism (jaws, mounting body, and linkage arms) validated for smooth kinematic motion and zero interference. Includes ISO 2D detail and assembly drawings with hole callouts, section views, and BOM.',
-            vi: 'Cơ cấu thanh nối gọn nhẹ (ngàm kẹp, thân gá, tay đòn) được kiểm tra động học trơn tru và zero interference. Đi kèm bộ bản vẽ chi tiết và lắp ráp 2D có ghi chú lỗ, mặt cắt và bảng kê BOM.'
+            en: 'Compact mechanical linkage mechanism (jaws, mounting body, and linkage arms) validated for smooth kinematic motion and zero interference. Includes ISO 2768-mK 2D detail & assembly drawings with BOM and STEP model.',
+            vi: 'Cơ cấu thanh nối gọn nhẹ (ngàm kẹp, thân gá, tay đòn) kiểm tra động học trơn tru và zero interference. Đi kèm bản vẽ chi tiết & lắp ráp ISO 2768-mK có bảng BOM và file mô hình STEP.'
           },
           cover: './assets/cc02_linkage.png',
           gallery: [
-            {
-              src: './assets/cc02_linkage.png',
-              bg: 'light',
-              caption: { en: 'Isometric view — assembled end-effector & linkage mechanism', vi: 'Phối cảnh Isometric — cụm chấp hành cuối & thanh nối hoàn chỉnh' }
-            },
-            {
-              src: './assets/cc02_exploded.png',
-              bg: 'light',
-              caption: { en: 'Exploded assembly highlighting joint and mounting interfaces', vi: 'Hình chiếu tách lớp thể hiện các khớp và mặt lắp ghép' }
-            },
-            {
-              src: './assets/cc02_drawing.png',
-              bg: 'light',
-              caption: { en: '2D detail drawing (Link3b) — ISO 2768-mK orthographic views', vi: 'Bản vẽ chế tạo chi tiết (Link3b) — hình chiếu ISO 2768-mK' }
-            }
+            { src: './assets/cc02_linkage.png', group: 'cad3d', bg: 'white', label: { en: 'Isometric 3D', vi: '3D Isometric' }, caption: { en: 'Isometric 3D — assembled end-effector & linkage mechanism', vi: 'Phối cảnh 3D — cụm chấp hành cuối & thanh nối hoàn chỉnh' } },
+            { src: './assets/cc02_exploded.png', group: 'cad3d', bg: 'white', label: { en: 'Exploded 3D', vi: '3D Tách lớp' }, caption: { en: 'Exploded assembly highlighting joint and mounting interfaces', vi: 'Hình chiếu tách lớp thể hiện các khớp và mặt lắp ghép' } },
+            { src: './assets/cc02_drawing.png', group: 'cad2d', bg: 'white', label: { en: 'Detail Link3b', vi: 'Chi tiết Link3b' }, caption: { en: '2D Detail drawing (Link3b) — ISO 2768-mK orthographic views (MMGS)', vi: 'Bản vẽ chế tạo chi tiết (Link3b) — ISO 2768-mK (MMGS)' } },
+            { src: './assets/cc02_asm_drawing.png', group: 'cad2d', bg: 'white', label: { en: '2D ASM BOM', vi: 'Bản vẽ lắp BOM' }, caption: { en: '2D Assembly drawing with balloons & Bill of Materials', vi: 'Bản vẽ lắp ráp 2D kèm Balloon & bảng kê BOM' } }
           ],
           metrics: [
             { label: { en: 'Kinematic Fit', vi: 'Kiểm tra động học' }, value: 'Pass', sub: 'Zero interference' },
             { label: { en: 'Tolerance Std', vi: 'Chuẩn dung sai' }, value: 'ISO 2768', sub: 'Class mK (MMGS)' },
-            { label: { en: 'Neutral CAD', vi: 'Định dạng trung gian' }, value: 'STEP', sub: 'AP214 export' },
-            { label: { en: '2D Drawings', vi: 'Bản vẽ 2D' }, value: 'Detail+ASM', sub: 'Sections & BOM' }
+            { label: { en: 'Neutral CAD', vi: 'Định dạng 3D' }, value: 'STEP', sub: 'AP214 (568 KB)' },
+            { label: { en: '2D Drawings', vi: 'Bản vẽ 2D' }, value: '2 Sheets', sub: 'Link3b + Assembly BOM' }
           ],
-          overview: {
-            en: 'Academic mechanical design project focused on concentric and coincident joint mating, pin clearance verification across operating positions, and manufacturing-ready 2D documentation.',
-            vi: 'Đồ án thiết kế cơ khí tập trung vào ràng buộc khớp đồng tâm/tiếp xúc, kiểm tra khe hở chốt qua hành trình làm việc và hoàn thiện hồ sơ bản vẽ chế tạo 2D.'
-          },
-          deliverables: {
-            en: [
-              'Parametric SOLIDWORKS parts & kinematic assembly',
-              'Neutral 3D assembly file (.STEP)',
-              'Isometric & Exploded View renders',
-              '2D detail (Link3b) and assembly drawings with BOM'
-            ],
-            vi: [
-              'Bộ file chi tiết & cụm lắp ráp động học SOLIDWORKS',
-              'File lắp ráp 3D trung gian (.STEP)',
-              'Ảnh render Isometric và hình chiếu bung',
-              'Bản vẽ chế tạo chi tiết (Link3b) & bản vẽ lắp kèm BOM'
-            ]
-          }
+          specs: [
+            { k: { en: 'Core Parts', vi: 'Chi tiết chính' }, v: { en: 'End_a, End_b, Link3b & mounting body (End Effector Part2)', vi: 'Ngàm End_a, End_b, thanh Link3b & thân gá Part2' } },
+            { k: { en: 'Joint Validation', vi: 'Kiểm tra khớp' }, v: { en: 'Concentric & coincident mates · pin clearance verified', vi: 'Ràng buộc đồng tâm & tiếp xúc · kiểm tra khe hở chốt' } },
+            { k: { en: 'Drawing Standard', vi: 'Tiêu chuẩn bản vẽ' }, v: { en: 'ISO 2768-mK · MMGS · Scale 1:2 orthographic & isometric views', vi: 'ISO 2768-mK · MMGS · Hình chiếu tỉ lệ 1:2 & Isometric' } },
+            { k: { en: 'Deliverables', vi: 'Hồ sơ bàn giao' }, v: { en: 'Neutral .STEP AP214 · 2× 3D renders · Detail + Assembly 2D drawings', vi: 'File .STEP AP214 · 2 ảnh 3D · Bản vẽ chi tiết & lắp 2D' } }
+          ],
+          files: [
+            { type: 'STEP', size: '568 KB', href: './assets/files/CC02_Mechanical_End_Effector.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
+            { type: 'PNG', size: '76 KB', href: './assets/cc02_drawing.png', download: false, label: { en: 'Detail Link3b (PNG)', vi: 'Chi tiết Link3b (PNG)' } },
+            { type: 'PNG', size: '75 KB', href: './assets/cc02_asm_drawing.png', download: false, label: { en: '2D Assembly BOM (PNG)', vi: 'Bản vẽ lắp BOM (PNG)' } }
+          ]
         }
       ];
 
       let currentLang = 'en';
       let currentFilter = 'all';
       let activeProjectId = null;
-      let activeGalleryIdx = 0;
+      let activeGalleryGroup = 'all';
+      let activeFilteredIdx = 0;
+
+      // Lightbox state
+      let lbOpen = false;
+      let lbScale = 1;
+      let lbX = 0;
+      let lbY = 0;
+      let lbDragging = false;
+      let lbStartX = 0;
+      let lbStartY = 0;
 
       try {
         const savedLang = localStorage.getItem('lang');
@@ -1051,6 +1132,11 @@
       const modal = document.getElementById('projectModal');
       const modalBackdrop = document.getElementById('modalBackdrop');
       const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalMainImg = document.getElementById('modalMainImg');
+      const lightbox = document.getElementById('imageLightbox');
+      const lbStage = document.getElementById('lightboxStage');
+      const lbImg = document.getElementById('lightboxImg');
+      const lbZoomLabel = document.getElementById('lbZoomLabel');
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
 
@@ -1084,6 +1170,16 @@
         } catch (e) {
           showToast(text);
         }
+      }
+
+      function getActiveProject() {
+        return PROJECTS.find(p => p.id === activeProjectId) || null;
+      }
+
+      function getFilteredGallery(project) {
+        if (!project) return [];
+        if (activeGalleryGroup === 'all') return project.gallery;
+        return project.gallery.filter(g => g.group === activeGalleryGroup);
       }
 
       function renderProjects() {
@@ -1147,42 +1243,98 @@
         });
       }
 
-      function renderModalGallery(project) {
-        const item = project.gallery[activeGalleryIdx] || project.gallery[0];
-        const frame = document.getElementById('modalImageFrame');
-        const mainImg = document.getElementById('modalMainImg');
-        const caption = document.getElementById('modalImgCaption');
+      function renderGalleryTabs(project) {
+        const tabsEl = document.getElementById('modalGalleryTabs');
+        const counts = {
+          all: project.gallery.length,
+          cad3d: project.gallery.filter(g => g.group === 'cad3d').length,
+          cad2d: project.gallery.filter(g => g.group === 'cad2d').length,
+          ansys: project.gallery.filter(g => g.group === 'ansys').length
+        };
 
-        frame.className = `rounded-xl overflow-hidden ${item.bg === 'dark' ? 'bg-[#1e1e1e]' : 'bg-white'} ring-1 ring-slate-200 dark:ring-slate-700/60 aspect-[16/9] flex items-center justify-center p-2`;
-        mainImg.src = item.src;
-        mainImg.alt = item.caption[currentLang];
-        caption.textContent = item.caption[currentLang];
+        const defs = [
+          { id: 'all', label: `${I18N[currentLang]['tab.all']} (${counts.all})` },
+          { id: 'cad3d', label: `${I18N[currentLang]['tab.cad3d']} (${counts.cad3d})` },
+          { id: 'cad2d', label: `${I18N[currentLang]['tab.cad2d']} (${counts.cad2d})` }
+        ];
+        if (counts.ansys > 0) {
+          defs.push({ id: 'ansys', label: `${I18N[currentLang]['tab.ansys']} (${counts.ansys})` });
+        }
 
-        const thumbs = document.getElementById('modalThumbs');
-        thumbs.innerHTML = project.gallery.map((g, idx) => `
-          <button type="button" data-idx="${idx}"
-            class="rounded-lg overflow-hidden aspect-[16/10] ${g.bg === 'dark' ? 'bg-[#1e1e1e]' : 'bg-white'} p-1 transition-all ${idx === activeGalleryIdx ? 'ring-2 ring-[#0284c7] dark:ring-[#38bdf8]' : 'ring-1 ring-slate-200 dark:ring-slate-700/60 opacity-75 hover:opacity-100'}">
-            <img src="${g.src}" alt="${g.caption[currentLang]}" class="w-full h-full object-contain" />
-          </button>
-        `).join('');
+        tabsEl.innerHTML = defs.map(d => {
+          const active = d.id === activeGalleryGroup;
+          return `<button type="button" data-gfilter="${d.id}" role="tab" aria-selected="${active}"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${active
+              ? 'bg-[#0284c7] dark:bg-[#38bdf8] text-white dark:text-slate-950 shadow-sm'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-[#0284c7] dark:hover:text-[#38bdf8]'}">
+            ${d.label}
+          </button>`;
+        }).join('');
 
-        thumbs.querySelectorAll('[data-idx]').forEach(btn => {
+        tabsEl.querySelectorAll('[data-gfilter]').forEach(btn => {
           btn.addEventListener('click', () => {
-            activeGalleryIdx = Number(btn.getAttribute('data-idx'));
+            activeGalleryGroup = btn.getAttribute('data-gfilter');
+            activeFilteredIdx = 0;
+            renderGalleryTabs(project);
             renderModalGallery(project);
           });
         });
+      }
+
+      function renderModalGallery(project) {
+        const list = getFilteredGallery(project);
+        if (!list.length) return;
+        if (activeFilteredIdx >= list.length) activeFilteredIdx = 0;
+        if (activeFilteredIdx < 0) activeFilteredIdx = list.length - 1;
+
+        const item = list[activeFilteredIdx];
+        const frame = document.getElementById('modalImageFrame');
+        const caption = document.getElementById('modalImgCaption');
+        const counter = document.getElementById('modalCounter');
+
+        frame.className = `relative group rounded-xl overflow-hidden ${item.bg === 'ansys' ? 'bg-[#8ea5c6]/20 dark:bg-slate-900' : 'bg-white'} ring-1 ring-slate-200 dark:ring-slate-700/60 aspect-[16/9] flex items-center justify-center p-1.5 sm:p-2`;
+        modalMainImg.src = item.src;
+        modalMainImg.alt = item.caption[currentLang];
+        caption.textContent = item.caption[currentLang];
+        counter.textContent = `${activeFilteredIdx + 1} / ${list.length}`;
+
+        const thumbs = document.getElementById('modalThumbs');
+        thumbs.innerHTML = list.map((g, idx) => {
+          const isActive = idx === activeFilteredIdx;
+          const badgeColor = g.group === 'ansys'
+            ? 'text-sky-600 dark:text-sky-300'
+            : g.group === 'cad2d'
+              ? 'text-emerald-600 dark:text-emerald-300'
+              : 'text-slate-600 dark:text-slate-300';
+          return `
+            <button type="button" data-idx="${idx}"
+              class="flex flex-col rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800/80 transition-all text-left ${isActive
+                ? 'ring-2 ring-[#0284c7] dark:ring-[#38bdf8] opacity-100'
+                : 'ring-1 ring-slate-200 dark:ring-slate-700/60 opacity-75 hover:opacity-100'}">
+              <div class="w-full aspect-[16/10] ${g.bg === 'ansys' ? 'bg-slate-900/10 dark:bg-slate-900' : 'bg-white'} p-0.5 flex items-center justify-center">
+                <img src="${g.src}" alt="${g.label[currentLang]}" loading="lazy" class="w-full h-full object-contain" />
+              </div>
+              <span class="px-1.5 py-1 text-[10px] font-mono font-medium truncate w-full ${badgeColor}">${g.label[currentLang]}</span>
+            </button>
+          `;
+        }).join('');
+
+        thumbs.querySelectorAll('[data-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeFilteredIdx = Number(btn.getAttribute('data-idx'));
+            renderModalGallery(project);
+          });
+        });
+
+        if (lbOpen) {
+          syncLightboxImage();
+        }
       }
 
       function populateModal(project) {
         document.getElementById('modalCode').textContent = project.code;
         document.getElementById('modalDate').textContent = project.date[currentLang];
         document.getElementById('modalTitle').textContent = project.title[currentLang];
-        document.getElementById('modalOverview').textContent = project.overview[currentLang];
-
-        document.getElementById('modalTags').innerHTML = project.tags.map(t =>
-          `<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`
-        ).join('');
 
         document.getElementById('modalMetrics').innerHTML = project.metrics.map(m => `
           <div class="rounded-xl p-3.5 bg-slate-50 dark:bg-slate-800/70 ring-1 ring-slate-200/70 dark:ring-slate-700/50">
@@ -1192,34 +1344,114 @@
           </div>
         `).join('');
 
-        document.getElementById('modalDeliverables').innerHTML = project.deliverables[currentLang].map(d => `
-          <li class="flex items-start gap-2">
-            <span class="accent-text mt-1 shrink-0">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </span>
-            <span>${d}</span>
-          </li>
+        document.getElementById('modalSpecs').innerHTML = project.specs.map(s => `
+          <div class="rounded-lg px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/50 ring-1 ring-slate-200/60 dark:ring-slate-700/40">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-[#0284c7] dark:text-[#38bdf8] mb-0.5">${s.k[currentLang]}</p>
+            <p class="text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-snug">${s.v[currentLang]}</p>
+          </div>
         `).join('');
 
+        document.getElementById('modalFiles').innerHTML = project.files.map(f => {
+          const badgeCls = f.type === 'STEP'
+            ? 'bg-sky-600 text-white'
+            : f.type === 'PDF'
+              ? 'bg-rose-600 text-white'
+              : 'bg-emerald-600 text-white';
+          const attrs = f.download ? 'download' : 'target="_blank" rel="noopener noreferrer"';
+          return `
+            <a href="${f.href}" ${attrs}
+              class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-all text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${badgeCls}">${f.type}</span>
+              <span>${f.label[currentLang]}</span>
+              <span class="text-[11px] font-mono text-slate-400">(${f.size})</span>
+            </a>
+          `;
+        }).join('');
+
+        renderGalleryTabs(project);
         renderModalGallery(project);
+      }
+
+      function stepGallery(delta) {
+        const project = getActiveProject();
+        if (!project) return;
+        const list = getFilteredGallery(project);
+        if (!list.length) return;
+        activeFilteredIdx = (activeFilteredIdx + delta + list.length) % list.length;
+        renderModalGallery(project);
+        if (lbOpen) {
+          resetLightboxZoom();
+        }
       }
 
       function openModal(id) {
         const project = PROJECTS.find(p => p.id === id);
         if (!project) return;
         activeProjectId = id;
-        activeGalleryIdx = 0;
+        activeGalleryGroup = 'all';
+        activeFilteredIdx = 0;
         populateModal(project);
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       }
 
       function closeModal() {
+        if (lbOpen) closeLightbox();
         modal.classList.add('hidden');
         document.body.style.overflow = '';
         activeProjectId = null;
+      }
+
+      // Lightbox controls
+      function applyLightboxTransform() {
+        lbImg.style.transform = `translate(${lbX}px, ${lbY}px) scale(${lbScale})`;
+        lbZoomLabel.textContent = `${Math.round(lbScale * 100)}%`;
+        lbStage.style.cursor = lbScale > 1 ? (lbDragging ? 'grabbing' : 'grab') : 'zoom-in';
+      }
+
+      function resetLightboxZoom() {
+        lbScale = 1;
+        lbX = 0;
+        lbY = 0;
+        applyLightboxTransform();
+      }
+
+      function setLightboxZoom(nextScale) {
+        lbScale = Math.min(3.5, Math.max(1, Math.round(nextScale * 100) / 100));
+        if (lbScale === 1) {
+          lbX = 0;
+          lbY = 0;
+        }
+        applyLightboxTransform();
+      }
+
+      function syncLightboxImage() {
+        const project = getActiveProject();
+        if (!project) return;
+        const list = getFilteredGallery(project);
+        const item = list[activeFilteredIdx] || list[0];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.caption[currentLang];
+        lbImg.className = `max-w-full max-h-full object-contain rounded-lg shadow-2xl ${item.bg === 'white' ? 'bg-white p-2' : ''}`;
+        document.getElementById('lightboxCounter').textContent = `${activeFilteredIdx + 1} / ${list.length}`;
+        document.getElementById('lightboxCaption').textContent = item.caption[currentLang];
+      }
+
+      function openLightbox() {
+        const project = getActiveProject();
+        if (!project) return;
+        lbOpen = true;
+        resetLightboxZoom();
+        syncLightboxImage();
+        lightbox.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        lbOpen = false;
+        lbDragging = false;
+        lbStage.classList.remove('is-dragging');
+        lightbox.classList.add('hidden');
       }
 
       function applyLanguage() {
@@ -1235,10 +1467,8 @@
         document.getElementById('langToggleMobile').textContent = label;
 
         renderProjects();
-        if (activeProjectId) {
-          const p = PROJECTS.find(item => item.id === activeProjectId);
-          if (p) populateModal(p);
-        }
+        const active = getActiveProject();
+        if (active) populateModal(active);
       }
 
       function toggleTheme() {
@@ -1293,9 +1523,70 @@
 
       modalBackdrop.addEventListener('click', closeModal);
       modalCloseBtn.addEventListener('click', closeModal);
+      modalMainImg.addEventListener('click', openLightbox);
+      document.getElementById('zoomFullscreenBtn').addEventListener('click', openLightbox);
+      document.getElementById('modalPrevBtn').addEventListener('click', () => stepGallery(-1));
+      document.getElementById('modalNextBtn').addEventListener('click', () => stepGallery(1));
+
+      // Lightbox button & pointer controls
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      document.getElementById('lbZoomIn').addEventListener('click', () => setLightboxZoom(lbScale + 0.5));
+      document.getElementById('lbZoomOut').addEventListener('click', () => setLightboxZoom(lbScale - 0.5));
+      document.getElementById('lbReset').addEventListener('click', resetLightboxZoom);
+      document.getElementById('lbPrev').addEventListener('click', (e) => { e.stopPropagation(); stepGallery(-1); });
+      document.getElementById('lbNext').addEventListener('click', (e) => { e.stopPropagation(); stepGallery(1); });
+
+      lbStage.addEventListener('click', (e) => {
+        if (e.target === lbStage) closeLightbox();
+      });
+      lbImg.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        setLightboxZoom(lbScale > 1 ? 1 : 2);
+      });
+      lbStage.addEventListener('wheel', (e) => {
+        if (!lbOpen) return;
+        e.preventDefault();
+        setLightboxZoom(lbScale + (e.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+
+      lbStage.addEventListener('pointerdown', (e) => {
+        if (lbScale <= 1 || e.target.closest('button')) return;
+        lbDragging = true;
+        lbStartX = e.clientX - lbX;
+        lbStartY = e.clientY - lbY;
+        lbStage.classList.add('is-dragging');
+        lbStage.setPointerCapture(e.pointerId);
+        applyLightboxTransform();
+      });
+      lbStage.addEventListener('pointermove', (e) => {
+        if (!lbDragging) return;
+        lbX = e.clientX - lbStartX;
+        lbY = e.clientY - lbStartY;
+        applyLightboxTransform();
+      });
+      const endDrag = () => {
+        if (!lbDragging) return;
+        lbDragging = false;
+        lbStage.classList.remove('is-dragging');
+        applyLightboxTransform();
+      };
+      lbStage.addEventListener('pointerup', endDrag);
+      lbStage.addEventListener('pointercancel', endDrag);
+
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-          closeModal();
+        if (lbOpen) {
+          if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+          else if (e.key === 'ArrowLeft') stepGallery(-1);
+          else if (e.key === 'ArrowRight') stepGallery(1);
+          else if (e.key === '+' || e.key === '=') setLightboxZoom(lbScale + 0.5);
+          else if (e.key === '-') setLightboxZoom(lbScale - 0.5);
+          else if (e.key === '0') resetLightboxZoom();
+          return;
+        }
+        if (!modal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeModal();
+          else if (e.key === 'ArrowLeft') stepGallery(-1);
+          else if (e.key === 'ArrowRight') stepGallery(1);
         }
       });
 

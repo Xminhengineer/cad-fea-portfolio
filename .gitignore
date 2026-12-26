@@ -3,4 +3,6 @@
 !.nojekyll
 !index.html
 !assets/
-!assets/**
+!assets/*
+!assets/files/
+!assets/files/*
