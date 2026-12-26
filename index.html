@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mai Xuân Minh — Mechanical CAD &amp; ANSYS FEA Engineer</title>
+  <meta name="description" content="Portfolio of Mai Xuân Minh — CSWP-certified Mechanical CAD &amp; ANSYS FEA Engineer, Engineering Mechanics Honor Program at HCMUT (GPA 3.5/4.0)." />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .hero-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 55%, #bae6fd 100%);
+    }
+    html.dark .hero-bg {
+      background: linear-gradient(135deg, #0c0014 0%, #0f172a 52%, #117aca 100%);
+    }
+
+    .accent-text {
+      color: #0284c7;
+    }
+    html.dark .accent-text {
+      color: #38bdf8;
+    }
+
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    html.dark .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    .card-surface {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .card-surface:hover {
+      transform: translateY(-4px);
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+
+<body class="bg-[#f8fafc] dark:bg-[#0f172a] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-sky-500/20 selection:text-sky-600 dark:selection:text-sky-300 transition-colors duration-300">
+
+  <!-- Fixed Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 h-16 backdrop-blur-md bg-[#f8fafc]/80 dark:bg-[#0f172a]/80 border-b border-slate-200/70 dark:border-slate-800/80 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#about" class="flex items-center gap-2.5 group shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-sky-600/10 dark:bg-sky-400/10 text-[#0284c7] dark:text-[#38bdf8] transition-transform duration-200 group-hover:scale-105">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z" />
+            <path d="M12 12L20.5 7.25" />
+            <path d="M12 12V21.5" />
+            <path d="M12 12L3.5 7.25" />
+          </svg>
+        </span>
+        <span class="font-semibold tracking-tight text-slate-900 dark:text-white text-[15px]">Mai Xuân Minh</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6">
+        <nav class="flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary navigation">
+          <a href="#about" data-i18n="nav.about" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">About</a>
+          <a href="#experience" data-i18n="nav.experience" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">Experience</a>
+          <a href="#projects" data-i18n="nav.projects" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">Projects</a>
+          <a href="#certificates" data-i18n="nav.certificates" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">Certificates</a>
+          <a href="#contact" data-i18n="nav.contact" class="hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">Contact</a>
+        </nav>
+
+        <div class="h-4 w-px bg-slate-300 dark:bg-slate-700" aria-hidden="true"></div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-2">
+          <button id="langToggle" type="button" aria-label="Switch language"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold tracking-wide bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-sky-900/40 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">
+            VI / EN
+          </button>
+          <button id="themeToggle" type="button" aria-label="Toggle color theme"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-sky-900/40 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-2">
+        <button id="langToggleMobile" type="button" aria-label="Switch language"
+          class="px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          VI / EN
+        </button>
+        <button id="themeToggleMobile" type="button" aria-label="Toggle color theme"
+          class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden backdrop-blur-md bg-[#f8fafc]/95 dark:bg-[#0f172a]/95 border-b border-slate-200 dark:border-slate-800">
+      <nav class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-3 text-sm font-medium text-slate-700 dark:text-slate-200" aria-label="Mobile navigation">
+        <a href="#about" data-i18n="nav.about" class="mobile-link py-1.5 hover:text-[#0284c7] dark:hover:text-[#38bdf8]">About</a>
+        <a href="#experience" data-i18n="nav.experience" class="mobile-link py-1.5 hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Experience</a>
+        <a href="#projects" data-i18n="nav.projects" class="mobile-link py-1.5 hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Projects</a>
+        <a href="#certificates" data-i18n="nav.certificates" class="mobile-link py-1.5 hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Certificates</a>
+        <a href="#contact" data-i18n="nav.contact" class="mobile-link py-1.5 hover:text-[#0284c7] dark:hover:text-[#38bdf8]">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section (#about) -->
+    <section id="about" class="hero-bg relative min-h-screen flex items-center pt-16 overflow-hidden">
+      <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-6xl mx-auto px-6 py-24 w-full">
+        <div class="max-w-3xl text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-white/75 dark:bg-slate-900/60 text-[#0284c7] dark:text-[#38bdf8] ring-1 ring-sky-200 dark:ring-sky-500/30 mb-8 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]"></span>
+            <span data-i18n="hero.badge">CSWP Certified · Ho Chi Minh City, Vietnam</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-5">
+            Mai Xuân Minh
+          </h1>
+
+          <p data-i18n="hero.subtitle" class="text-xl sm:text-2xl font-semibold accent-text tracking-tight mb-6">
+            Mechanical CAD &amp; ANSYS FEA Engineer
+          </p>
+
+          <p data-i18n="hero.bio" class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl mb-10 text-left">
+            Engineering Mechanics Honor Program undergraduate at HCMUT (GPA 3.5/4.0) and undergraduate researcher at CMO Lab. CSWP-certified designer delivering parametric SOLIDWORKS models, ISO manufacturing drawings, and verified ANSYS Workbench simulations.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#projects"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-[#0284c7] dark:bg-[#38bdf8] text-white dark:text-slate-950 shadow-lg shadow-sky-600/20 dark:shadow-sky-400/20 hover:bg-sky-700 dark:hover:bg-sky-300 transition-all duration-200 hover:-translate-y-0.5">
+              <span data-i18n="hero.ctaProjects">View Projects</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-800/70 text-slate-800 dark:text-white ring-1 ring-slate-300/80 dark:ring-slate-600/70 hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] hover:text-[#0284c7] dark:hover:text-[#38bdf8] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5">
+              <span data-i18n="hero.ctaContact">Contact Me</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Experience & Education (#experience) -->
+    <section id="experience" class="py-24 bg-[#f8fafc] dark:bg-[#0f172a]">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="reveal mb-14 text-left">
+          <p data-i18n="exp.eyebrow" class="text-xs font-mono uppercase tracking-[0.18em] accent-text mb-3">Background</p>
+          <h2 data-i18n="exp.title" class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Experience &amp; Education
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <!-- Left Column: Experience -->
+          <div class="space-y-6">
+            <h3 class="reveal flex items-center gap-2.5 text-lg font-semibold text-slate-900 dark:text-white">
+              <svg class="w-5 h-5 accent-text shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              <span data-i18n="exp.colExp">Experience</span>
+            </h3>
+
+            <!-- CMO Lab Card -->
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-7 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="text-lg font-semibold text-slate-900 dark:text-white">CMO Lab — HCMUT</h4>
+                <span data-i18n="exp.cmoDate" class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8]">2026 – Present</span>
+              </div>
+              <p data-i18n="exp.cmoRole" class="text-sm font-medium accent-text mb-4">Undergraduate Research Member</p>
+              <p data-i18n="exp.cmoDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Designing parametric experimental fixtures in SOLIDWORKS for bimorph piezoelectric energy harvesting research. Conducting coupled electromechanical modal and harmonic simulations in ANSYS Workbench/APDL integrated with MATLAB/Simscape.
+              </p>
+            </article>
+
+            <!-- Freelancer Card -->
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-7 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <a href="https://freelancer.com/u/xminh111" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-lg font-semibold text-slate-900 dark:text-white hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">
+                  <span data-i18n="exp.freeOrg">Independent CAD &amp; FEA Freelancer</span>
+                  <svg class="w-4 h-4 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+                <span data-i18n="exp.freeDate" class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8]">2026 – Present</span>
+              </div>
+              <p data-i18n="exp.freeRole" class="text-sm font-medium accent-text mb-4">CSWP SOLIDWORKS Designer &amp; Simulation Engineer</p>
+              <p data-i18n="exp.freeDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Delivering parametric 3D SOLIDWORKS modeling, reverse engineering, and ISO 2D manufacturing drawings with BOM. Performing static, modal, harmonic, and eigenvalue buckling FEA in ANSYS Workbench.
+              </p>
+            </article>
+          </div>
+
+          <!-- Right Column: Education -->
+          <div class="space-y-6">
+            <h3 class="reveal flex items-center gap-2.5 text-lg font-semibold text-slate-900 dark:text-white">
+              <svg class="w-5 h-5 accent-text shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              <span data-i18n="exp.colEdu">Education</span>
+            </h3>
+
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-7 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="text-lg font-semibold text-slate-900 dark:text-white">Ho Chi Minh City University of Technology (HCMUT) – VNU-HCM</h4>
+                <span data-i18n="edu.date" class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8]">Sep 2024 – Expected Oct 2028</span>
+              </div>
+              <p data-i18n="edu.program" class="text-sm font-medium accent-text mb-4">Engineering Mechanics — Honor Program (Faculty of Applied Science)</p>
+
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 mb-5">
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">GPA</span>
+                <span class="text-sm font-mono font-semibold text-slate-900 dark:text-white">3.5 / 4.0</span>
+              </div>
+
+              <p data-i18n="edu.coursesLabel" class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Core Coursework</p>
+              <div class="flex flex-wrap gap-2">
+                <span data-i18n="course.1" class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Solid Mechanics</span>
+                <span data-i18n="course.2" class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Engineering Vibration</span>
+                <span data-i18n="course.3" class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">FEA</span>
+                <span data-i18n="course.4" class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Thermodynamics &amp; Heat Transfer</span>
+                <span data-i18n="course.5" class="text-xs font-medium px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Parametric CAD/CAE</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Selected Projects (#projects) -->
+    <section id="projects" class="py-24 bg-[#f8fafc] dark:bg-[#0f172a]">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="text-left">
+            <p data-i18n="proj.eyebrow" class="text-xs font-mono uppercase tracking-[0.18em] accent-text mb-3">Portfolio</p>
+            <h2 data-i18n="proj.title" class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Selected Projects
+            </h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="projectFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+            <button type="button" data-filter="all" role="tab" aria-selected="true"
+              class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-[#0284c7] dark:bg-[#38bdf8] text-white dark:text-slate-950 shadow-sm">
+              <span data-i18n="filter.all">All (4)</span>
+            </button>
+            <button type="button" data-filter="fea" role="tab" aria-selected="false"
+              class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8]">
+              <span data-i18n="filter.fea">ANSYS FEA + CAD (2)</span>
+            </button>
+            <button type="button" data-filter="cad" role="tab" aria-selected="false"
+              class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8]">
+              <span data-i18n="filter.cad">SOLIDWORKS CAD (2)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2x2 Project Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- 4. Certifications & Skills (#certificates) -->
+    <section id="certificates" class="py-24 bg-[#f8fafc] dark:bg-[#0f172a]">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="reveal mb-14 text-left">
+          <p data-i18n="cert.eyebrow" class="text-xs font-mono uppercase tracking-[0.18em] accent-text mb-3">Credentials &amp; Stack</p>
+          <h2 data-i18n="cert.title" class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Certifications &amp; Skills
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <!-- Left Column: Certifications & Honor -->
+          <div class="space-y-6">
+            <!-- CSWP Card -->
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-7 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <div class="flex items-center gap-3.5">
+                  <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="8" r="6"></circle>
+                      <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Certified SOLIDWORKS Professional (CSWP)</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Dassault Systèmes · Jan 2026</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-700/50">
+                <div class="text-sm">
+                  <span data-i18n="cert.idLabel" class="text-slate-500 dark:text-slate-400 mr-1.5">Credential ID:</span>
+                  <code class="font-mono font-semibold text-slate-900 dark:text-white">C-CS62YQEWPA</code>
+                </div>
+                <button type="button" data-copy="C-CS62YQEWPA" data-copy-type="cswp"
+                  class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] hover:bg-sky-100 dark:hover:bg-sky-500/20 transition-colors">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span data-i18n="cert.copyId">Copy ID</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Honor Program Card -->
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-7 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="flex items-center gap-3.5 mb-3">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="cert.honorTitle" class="text-lg font-semibold text-slate-900 dark:text-white">Honor Program (GPA 3.5 / 4.0)</h3>
+                  <p data-i18n="cert.honorSub" class="text-sm text-slate-500 dark:text-slate-400">Faculty of Applied Science · HCMUT (2024 – 2028)</p>
+                </div>
+              </div>
+              <p data-i18n="cert.honorDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Selected for the Engineering Mechanics Honor Program with focus on computational mechanics, structural dynamics, and finite element methods.
+              </p>
+            </article>
+          </div>
+
+          <!-- Right Column: 4 Compact Skill Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-6 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z"></path>
+                  <path d="M12 12L20.5 7.25M12 12V21.5M12 12L3.5 7.25"></path>
+                </svg>
+              </div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-2">SOLIDWORKS</h3>
+              <p data-i18n="skill.sw" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Parametric 3D parts, assemblies, reverse engineering, and ISO 2D drawings with BOM.
+              </p>
+            </article>
+
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-6 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path>
+                </svg>
+              </div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-2">ANSYS Workbench &amp; APDL</h3>
+              <p data-i18n="skill.ansys" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Static, modal, harmonic, and buckling FEA with mesh convergence and contact studies.
+              </p>
+            </article>
+
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-6 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12h4l3-7 4 14 3-7h4"></path>
+                </svg>
+              </div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-2">MATLAB &amp; Simulink</h3>
+              <p data-i18n="skill.matlab" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Vibration modeling, Simscape multiphysics systems, and frequency-response analysis.
+              </p>
+            </article>
+
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-6 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="w-9 h-9 rounded-lg bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] flex items-center justify-center mb-4">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="text-base font-semibold text-slate-900 dark:text-white mb-2">Python</h3>
+              <p data-i18n="skill.python" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Analytical V&amp;V scripts, CAE data processing, and engineering visualization with NumPy/Matplotlib.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Contact / Footer (#contact) -->
+  <footer id="contact" class="py-24 bg-[#f8fafc] dark:bg-[#0f172a] border-t border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-12 items-start pb-14 border-b border-slate-200/80 dark:border-slate-800/80">
+        <!-- Left: 5 Contact Rows -->
+        <div class="text-left">
+          <p data-i18n="contact.eyebrow" class="text-xs font-mono uppercase tracking-[0.18em] accent-text mb-3">Get In Touch</p>
+          <h2 data-i18n="contact.title" class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">Contact</h2>
+
+          <ul class="space-y-4 text-sm">
+            <!-- Phone -->
+            <li class="flex items-center gap-3.5">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <a href="tel:+84789473147" class="text-slate-700 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors font-medium">
+                0789 473 147
+              </a>
+            </li>
+
+            <!-- Email with Copy -->
+            <li class="flex flex-wrap items-center gap-3">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <a href="mailto:minh.maikythuat@hcmut.edu.vn" class="text-slate-700 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors font-medium break-all">
+                minh.maikythuat@hcmut.edu.vn
+              </a>
+              <button type="button" data-copy="minh.maikythuat@hcmut.edu.vn" data-copy-type="email"
+                class="copy-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] hover:bg-sky-100 dark:hover:bg-sky-500/20 transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="contact.copy">Copy</span>
+              </button>
+            </li>
+
+            <!-- LinkedIn -->
+            <li class="flex items-center gap-3.5">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </span>
+              <a href="https://www.linkedin.com/in/minh-mai-a927b8341/" target="_blank" rel="noopener noreferrer"
+                class="text-slate-700 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors font-medium">
+                linkedin.com/in/minh-mai-a927b8341
+              </a>
+            </li>
+
+            <!-- Freelancer -->
+            <li class="flex items-center gap-3.5">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </span>
+              <a href="https://freelancer.com/u/xminh111" target="_blank" rel="noopener noreferrer"
+                class="text-slate-700 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors font-medium">
+                freelancer.com/u/xminh111
+              </a>
+            </li>
+
+            <!-- Location -->
+            <li class="flex items-center gap-3.5">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <span class="text-slate-700 dark:text-slate-200 font-medium">Ho Chi Minh City, Vietnam</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right: Logo & Copyright -->
+        <div class="flex flex-col md:items-end justify-center md:pt-10 text-left md:text-right">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-sky-600/10 dark:bg-sky-400/10 text-[#0284c7] dark:text-[#38bdf8]">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z" />
+                <path d="M12 12L20.5 7.25" />
+                <path d="M12 12V21.5" />
+                <path d="M12 12L3.5 7.25" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-bold text-slate-900 dark:text-white">Mai Xuân Minh</p>
+              <p data-i18n="footer.role" class="text-xs text-slate-500 dark:text-slate-400">Mechanical CAD &amp; ANSYS FEA Engineer</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            © 2026 Mai Xuân Minh. All rights reserved.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom Centered Icons -->
+      <div class="pt-8 flex items-center justify-center gap-4">
+        <a href="tel:+84789473147" aria-label="Phone"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </a>
+        <a href="mailto:minh.maikythuat@hcmut.edu.vn" aria-label="Email"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/minh-mai-a927b8341/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a href="https://freelancer.com/u/xminh111" target="_blank" rel="noopener noreferrer" aria-label="Freelancer"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-slate-950/70"></div>
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1e293b] shadow-2xl ring-1 ring-slate-200 dark:ring-slate-700/60">
+      <!-- Modal Header -->
+      <div class="sticky top-0 z-10 flex items-start justify-between gap-4 px-6 sm:px-8 py-5 bg-white/95 dark:bg-[#1e293b]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700/60">
+        <div class="text-left">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalCode" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8]"></span>
+            <span id="modalDate" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+        </div>
+        <button id="modalCloseBtn" type="button" aria-label="Close modal"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="px-6 sm:px-8 py-6 space-y-6 text-left">
+        <!-- Active Gallery Image -->
+        <div>
+          <div id="modalImageFrame" class="rounded-xl overflow-hidden bg-white ring-1 ring-slate-200 dark:ring-slate-700/60 aspect-[16/9] flex items-center justify-center p-2">
+            <img id="modalMainImg" src="" alt="" class="w-full h-full object-contain" />
+          </div>
+          <p id="modalImgCaption" class="mt-2.5 text-xs text-slate-500 dark:text-slate-400"></p>
+
+          <!-- Thumbnail Tabs -->
+          <div id="modalThumbs" class="mt-3 grid grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Tags -->
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+
+        <!-- Key Metrics Grid -->
+        <div>
+          <h4 data-i18n="modal.metricsTitle" class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Key Engineering Results</h4>
+          <div id="modalMetrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Overview & Deliverables -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div>
+            <h4 data-i18n="modal.overviewTitle" class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Overview &amp; Method</h4>
+            <p id="modalOverview" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left"></p>
+          </div>
+          <div>
+            <h4 data-i18n="modal.deliverablesTitle" class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Deliverables</h4>
+            <ul id="modalDeliverables" class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 dark:bg-sky-400 text-white dark:text-slate-950 shadow-xl opacity-0 translate-y-2 transition-all duration-200">
+  </div>
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          'nav.about': 'About',
+          'nav.experience': 'Experience',
+          'nav.projects': 'Projects',
+          'nav.certificates': 'Certificates',
+          'nav.contact': 'Contact',
+          'hero.badge': 'CSWP Certified · Ho Chi Minh City, Vietnam',
+          'hero.subtitle': 'Mechanical CAD & ANSYS FEA Engineer',
+          'hero.bio': 'Engineering Mechanics Honor Program undergraduate at HCMUT (GPA 3.5/4.0) and undergraduate researcher at CMO Lab. CSWP-certified designer delivering parametric SOLIDWORKS models, ISO manufacturing drawings, and verified ANSYS Workbench simulations.',
+          'hero.ctaProjects': 'View Projects',
+          'hero.ctaContact': 'Contact Me',
+          'exp.eyebrow': 'Background',
+          'exp.title': 'Experience & Education',
+          'exp.colExp': 'Experience',
+          'exp.colEdu': 'Education',
+          'exp.cmoDate': '2026 – Present',
+          'exp.cmoRole': 'Undergraduate Research Member',
+          'exp.cmoDesc': 'Designing parametric experimental fixtures in SOLIDWORKS for bimorph piezoelectric energy harvesting research. Conducting coupled electromechanical modal and harmonic simulations in ANSYS Workbench/APDL integrated with MATLAB/Simscape.',
+          'exp.freeOrg': 'Independent CAD & FEA Freelancer',
+          'exp.freeDate': '2026 – Present',
+          'exp.freeRole': 'CSWP SOLIDWORKS Designer & Simulation Engineer',
+          'exp.freeDesc': 'Delivering parametric 3D SOLIDWORKS modeling, reverse engineering, and ISO 2D manufacturing drawings with BOM. Performing static, modal, harmonic, and eigenvalue buckling FEA in ANSYS Workbench.',
+          'edu.date': 'Sep 2024 – Expected Oct 2028',
+          'edu.program': 'Engineering Mechanics — Honor Program (Faculty of Applied Science)',
+          'edu.coursesLabel': 'Core Coursework',
+          'course.1': 'Solid Mechanics',
+          'course.2': 'Engineering Vibration',
+          'course.3': 'FEA',
+          'course.4': 'Thermodynamics & Heat Transfer',
+          'course.5': 'Parametric CAD/CAE',
+          'proj.eyebrow': 'Portfolio',
+          'proj.title': 'Selected Projects',
+          'filter.all': 'All (4)',
+          'filter.fea': 'ANSYS FEA + CAD (2)',
+          'filter.cad': 'SOLIDWORKS CAD (2)',
+          'card.explore': 'Explore Project Details',
+          'cert.eyebrow': 'Credentials & Stack',
+          'cert.title': 'Certifications & Skills',
+          'cert.idLabel': 'Credential ID:',
+          'cert.copyId': 'Copy ID',
+          'cert.honorTitle': 'Honor Program (GPA 3.5 / 4.0)',
+          'cert.honorSub': 'Faculty of Applied Science · HCMUT (2024 – 2028)',
+          'cert.honorDesc': 'Selected for the Engineering Mechanics Honor Program with focus on computational mechanics, structural dynamics, and finite element methods.',
+          'skill.sw': 'Parametric 3D parts, assemblies, reverse engineering, and ISO 2D drawings with BOM.',
+          'skill.ansys': 'Static, modal, harmonic, and buckling FEA with mesh convergence and contact studies.',
+          'skill.matlab': 'Vibration modeling, Simscape multiphysics systems, and frequency-response analysis.',
+          'skill.python': 'Analytical V&V scripts, CAE data processing, and engineering visualization with NumPy/Matplotlib.',
+          'contact.eyebrow': 'Get In Touch',
+          'contact.title': 'Contact',
+          'contact.copy': 'Copy',
+          'footer.role': 'Mechanical CAD & ANSYS FEA Engineer',
+          'modal.metricsTitle': 'Key Engineering Results',
+          'modal.overviewTitle': 'Overview & Method',
+          'modal.deliverablesTitle': 'Deliverables',
+          'toast.email': 'Email copied to clipboard',
+          'toast.cswp': 'CSWP Credential ID copied'
+        },
+        vi: {
+          'nav.about': 'Giới thiệu',
+          'nav.experience': 'Kinh nghiệm',
+          'nav.projects': 'Dự án',
+          'nav.certificates': 'Chứng chỉ',
+          'nav.contact': 'Liên hệ',
+          'hero.badge': 'Chứng chỉ CSWP · TP. Hồ Chí Minh, Việt Nam',
+          'hero.subtitle': 'Kỹ sư CAD Cơ khí & Mô phỏng ANSYS FEA',
+          'hero.bio': 'Sinh viên Chương trình Kỹ sư Tài năng ngành Cơ Kỹ Thuật tại ĐH Bách Khoa TP.HCM (GPA 3.5/4.0) và thành viên nghiên cứu tại CMO Lab. Kỹ sư đạt chứng chỉ CSWP chuyên thiết kế SOLIDWORKS tham số, bản vẽ chế tạo ISO và mô phỏng kiểm bền ANSYS Workbench.',
+          'hero.ctaProjects': 'Xem dự án',
+          'hero.ctaContact': 'Liên hệ',
+          'exp.eyebrow': 'Hồ sơ năng lực',
+          'exp.title': 'Kinh nghiệm & Học vấn',
+          'exp.colExp': 'Kinh nghiệm',
+          'exp.colEdu': 'Học vấn',
+          'exp.cmoDate': '2026 – Hiện tại',
+          'exp.cmoRole': 'Thành viên nghiên cứu sinh viên',
+          'exp.cmoDesc': 'Thiết kế đồ gá thí nghiệm tham số trên SOLIDWORKS phục vụ nghiên cứu thu hoạch năng lượng áp điện bimorph. Mô phỏng dao động riêng và điều hòa ghép cặp cơ–điện trên ANSYS Workbench/APDL kết hợp MATLAB/Simscape.',
+          'exp.freeOrg': 'Freelancer CAD & FEA độc lập',
+          'exp.freeDate': '2026 – Hiện tại',
+          'exp.freeRole': 'Kỹ sư thiết kế SOLIDWORKS (CSWP) & Mô phỏng',
+          'exp.freeDesc': 'Thực hiện mô hình 3D tham số SOLIDWORKS, thiết kế ngược và bản vẽ chế tạo ISO 2D kèm BOM. Phân tích tĩnh, modal, harmonic và buckling trên ANSYS Workbench.',
+          'edu.date': '09/2024 – Dự kiến 10/2028',
+          'edu.program': 'Cơ Kỹ Thuật — Chương trình Kỹ sư Tài năng (Khoa Khoa học Ứng dụng)',
+          'edu.coursesLabel': 'Môn học cốt lõi',
+          'course.1': 'Cơ học vật rắn',
+          'course.2': 'Dao động kỹ thuật',
+          'course.3': 'Phần tử hữu hạn (FEA)',
+          'course.4': 'Nhiệt động & Truyền nhiệt',
+          'course.5': 'CAD/CAE tham số',
+          'proj.eyebrow': 'Hồ sơ dự án',
+          'proj.title': 'Dự án tiêu biểu',
+          'filter.all': 'Tất cả (4)',
+          'filter.fea': 'ANSYS FEA + CAD (2)',
+          'filter.cad': 'SOLIDWORKS CAD (2)',
+          'card.explore': 'Xem chi tiết dự án',
+          'cert.eyebrow': 'Chứng chỉ & Công cụ',
+          'cert.title': 'Chứng chỉ & Kỹ năng',
+          'cert.idLabel': 'Mã chứng chỉ:',
+          'cert.copyId': 'Copy ID',
+          'cert.honorTitle': 'Chương trình Tài năng (GPA 3.5 / 4.0)',
+          'cert.honorSub': 'Khoa Khoa học Ứng dụng · HCMUT (2024 – 2028)',
+          'cert.honorDesc': 'Đào tạo chuyên sâu ngành Cơ Kỹ Thuật với định hướng cơ học tính toán, động lực học kết cấu và phương pháp phần tử hữu hạn.',
+          'skill.sw': 'Mô hình chi tiết & cụm lắp ráp 3D tham số, thiết kế ngược và bản vẽ ISO 2D kèm BOM.',
+          'skill.ansys': 'Phân tích FEA tĩnh, modal, harmonic, buckling kèm kiểm tra hội tụ lưới và tiếp xúc.',
+          'skill.matlab': 'Mô hình hóa dao động, hệ đa vật lý Simscape và phân tích đáp ứng tần số.',
+          'skill.python': 'Viết script kiểm chứng giải tích V&V, xử lý dữ liệu CAE và trực quan hóa với NumPy/Matplotlib.',
+          'contact.eyebrow': 'Kết nối',
+          'contact.title': 'Liên hệ',
+          'contact.copy': 'Sao chép',
+          'footer.role': 'Kỹ sư CAD Cơ khí & Mô phỏng ANSYS FEA',
+          'modal.metricsTitle': 'Kết quả kỹ thuật chính',
+          'modal.overviewTitle': 'Tổng quan & Phương pháp',
+          'modal.deliverablesTitle': 'Sản phẩm bàn giao',
+          'toast.email': 'Đã sao chép email',
+          'toast.cswp': 'Đã sao chép mã chứng chỉ CSWP'
+        }
+      };
+
+      const PROJECTS = [
+        {
+          id: 'p02',
+          code: 'P02',
+          category: 'fea',
+          date: { en: 'Dec 2026', vi: '12/2026' },
+          tags: ['SOLIDWORKS', 'ANSYS Workbench', 'ISO 7200/5457'],
+          title: {
+            en: 'Industrial Welded Motor Mounting Frame',
+            vi: 'Khung đỡ động cơ kết cấu hàn công nghiệp'
+          },
+          summary: {
+            en: 'Welded steel motor mounting frame with complete ISO 7200/5457 manufacturing drawings and BOM (7/7 gates PASS). Rev 3 tuned Elastomer 90A isolators cut 50 Hz vibration by 62.0% while clearing the 40–60 Hz resonance band.',
+            vi: 'Khung đỡ động cơ kết cấu thép hàn kèm bản vẽ chế tạo ISO 7200/5457 và BOM (đạt 7/7 cổng QA). Phiên bản Rev 3 dùng gối Elastomer 90A giúp giảm 62.0% biên độ rung tại 50 Hz và thoát hoàn toàn dải cộng hưởng 40–60 Hz.'
+          },
+          cover: './assets/p02_frame.png',
+          gallery: [
+            {
+              src: './assets/p02_frame.png',
+              bg: 'light',
+              caption: { en: 'Isometric 3D CAD assembly — opaque steel frame & elastomer isolators', vi: 'Phối cảnh 3D cụm khung thép hàn và 4 gối đàn hồi' }
+            },
+            {
+              src: './assets/p02_frf.png',
+              bg: 'dark',
+              caption: { en: 'Harmonic FRF comparison (10–120 Hz, MAPDL /POST26, ζ = 0.02)', vi: 'Biểu đồ FRF điều hòa (10–120 Hz, MAPDL /POST26, ζ = 0.02)' }
+            },
+            {
+              src: './assets/p02_drawing.png',
+              bg: 'light',
+              caption: { en: 'DRW-201 weldment drawing — ISO 7200/5457 A3, GD&T & weld symbols', vi: 'Bản vẽ chế tạo DRW-201 — ISO 7200/5457 A3, GD&T & ký hiệu hàn' }
+            }
+          ],
+          metrics: [
+            { label: { en: '50 Hz Vibration', vi: 'Rung tại 50 Hz' }, value: '-62.0%', sub: '0.2664 → 0.1012 mm' },
+            { label: { en: 'Dynamic Stress', vi: 'Ứng suất động 50 Hz' }, value: '7.58 MPa', sub: 'Target ≤ 40 MPa' },
+            { label: { en: 'Buckling Factor', vi: 'Hệ số ổn định LM1' }, value: 'LM1 = 39.74', sub: 'Target ≥ 5.0' },
+            { label: { en: 'Resonance Band', vi: 'Dải 40–60 Hz' }, value: 'Cleared', sub: '28.1 → 72.7 Hz' }
+          ],
+          overview: {
+            en: 'Midsurface shell + hex solid model (47,626 nodes, 0.0168% Medium-to-Fine modal convergence) combining pre-stressed modal, harmonic response (3,000 RPM / 50 Hz), and linear buckling checks. Upgrading from 60A to Elastomer 90A (Rev 3) eliminated the 40–60 Hz resonance risk without increasing steel mass.',
+            vi: 'Mô hình ghép SHELL181 + SOLID186 (47,626 nút, hội tụ modal 0.0168% Medium→Fine) thực hiện đồng thời phân tích modal ứng suất trước, harmonic tại 3,000 RPM (50 Hz) và mất ổn định tuyến tính. Nâng cấp gối lên Elastomer 90A (Rev 3) giúp tránh cộng hưởng kép trong dải 40–60 Hz mà không tăng khối lượng thép.'
+          },
+          deliverables: {
+            en: [
+              'SOLIDWORKS 2024 parametric assembly & AP214 STEP export',
+              'ANSYS Workbench/MAPDL modal, FRF & buckling report',
+              'ISO 7200/5457 A3 drawings DRW-201 & DRW-000 with BOM (7/7 gates PASS)',
+              'Independent Python analytical dynamics cross-check'
+            ],
+            vi: [
+              'Cụm lắp ráp tham số SOLIDWORKS 2024 & file STEP AP214',
+              'Báo cáo modal, FRF điều hòa & buckling trên ANSYS Workbench/MAPDL',
+              'Bản vẽ A3 chuẩn ISO 7200/5457 (DRW-201 & DRW-000 kèm BOM, 7/7 gates PASS)',
+              'Script Python kiểm chứng giải tích động lực học độc lập'
+            ]
+          }
+        },
+        {
+          id: 'p01',
+          code: 'P01',
+          category: 'fea',
+          date: { en: 'Dec 2026', vi: '12/2026' },
+          tags: ['SOLIDWORKS', 'ANSYS Workbench', 'Mesh Study'],
+          title: {
+            en: 'Bolted Flange Cantilever Bracket',
+            vi: 'Giá đỡ công-xôn mặt bích ghép bu-lông'
+          },
+          summary: {
+            en: 'Parametric bolted flange bracket featuring ISO 2D manufacturing and assembly drawings (6/6 gates PASS). Linear/nonlinear contact FEA and 3-level mesh convergence validated the Rev 3 gusseted redesign.',
+            vi: 'Giá đỡ công-xôn mặt bích tham số kèm bộ bản vẽ chế tạo & lắp ráp ISO 2D (đạt 6/6 cổng QA). Phân tích tiếp xúc ghép bu-lông và khảo sát hội tụ lưới 3 mức kiểm chứng phương án gia cường Rev 3.'
+          },
+          cover: './assets/p01_bracket.png',
+          gallery: [
+            {
+              src: './assets/p01_bracket.png',
+              bg: 'light',
+              caption: { en: 'Isometric 3D CAD — Rev 3 gusseted cantilever bracket (L = 115 mm, R12)', vi: 'Phối cảnh 3D Rev 3 — gân tam giác L = 115 mm, góc lượn R12' }
+            },
+            {
+              src: './assets/p01_stress.png',
+              bg: 'dark',
+              caption: { en: 'von-Mises stress comparison — Rev 1 baseline vs. Rev 3 optimized', vi: 'So sánh ứng suất von-Mises — Rev 1 ban đầu và Rev 3 tối ưu' }
+            },
+            {
+              src: './assets/p01_drawing.png',
+              bg: 'light',
+              caption: { en: 'DRW-101 manufacturing drawing — ISO A3, GD&T & Detail B (2:1)', vi: 'Bản vẽ chế tạo DRW-101 — ISO A3, GD&T & Detail B (2:1)' }
+            }
+          ],
+          metrics: [
+            { label: { en: 'Arm Peak Stress', vi: 'Ứng suất nhánh gân' }, value: '111.8 MPa', sub: 'SF = 2.24 (-57.8%)' },
+            { label: { en: 'Max Deflection', vi: 'Chuyển vị cực đại' }, value: '0.306 mm', sub: '-78.1% vs. Rev 1' },
+            { label: { en: 'Flange Gap / Bolt', vi: 'Hở mặt bích / Tải' }, value: '0.000 mm', sub: '69.3% proof load' },
+            { label: { en: 'Mesh Study', vi: 'Khảo sát lưới' }, value: '3 Levels', sub: '35.2k → 105.3k nodes' }
+          ],
+          overview: {
+            en: 'Non-linear Augmented Lagrange flange contact model with 4 preloaded M10 Class 8.8 bolts (24 kN preload each) and ASTM A36 steel bracket. Extending the gusset to 115 mm with R12 root fillets reduced cantilever stress to 111.8 MPa (127.8 MPa local bolt-hole edge) with < 0.5% static equilibrium error.',
+            vi: 'Mô hình tiếp xúc phi tuyến Augmented Lagrange với 4 bu-lông M10 cấp bền 8.8 (lực siết trước 24 kN/bu-lông) và giá đỡ thép ASTM A36. Mở rộng gân lên 115 mm kèm góc lượn R12 giảm ứng suất nhánh công-xôn còn 111.8 MPa (cục bộ mép lỗ bu-lông 127.8 MPa), sai số cân bằng phản lực < 0.5%.'
+          },
+          deliverables: {
+            en: [
+              'Rev 1–Rev 3 parametric SOLIDWORKS parts, assembly & AP214 STEP',
+              '3-level mesh convergence study & Shigley/VDI 2230 bolt check',
+              'MAPDL /POST1 BEAM188 bolt axial force extraction',
+              'ISO A3 drawings DRW-101 & DRW-000 with BOM (6/6 gates PASS)'
+            ],
+            vi: [
+              'Chi tiết & cụm lắp ráp tham số SOLIDWORKS (Rev 1–3) + STEP AP214',
+              'Khảo sát hội tụ lưới 3 mức & kiểm toán độ cứng bu-lông Shigley/VDI 2230',
+              'Trích xuất lực dọc trục bu-lông bằng MAPDL /POST1 BEAM188',
+              'Bản vẽ A3 chuẩn ISO (DRW-101 & DRW-000 kèm BOM, 6/6 gates PASS)'
+            ]
+          }
+        },
+        {
+          id: 'cc01',
+          code: 'CC_01',
+          category: 'cad',
+          date: { en: '2026 (Academic)', vi: '2026 (Học thuật)' },
+          tags: ['SOLIDWORKS', 'Reverse Engineering', 'STEP & BOM'],
+          title: {
+            en: 'Mini Handheld Vacuum Cleaner',
+            vi: 'Máy hút bụi cầm tay mini'
+          },
+          summary: {
+            en: 'Reverse-engineered multi-part assembly featuring two interchangeable configurations (suction nozzle and mop base) with zero interference. Delivered with neutral STEP file, exploded view render, and 2D assembly drawing with BOM.',
+            vi: 'Cụm lắp ráp thiết kế ngược nhiều chi tiết với 2 cấu hình thay thế (đầu hút tiêu chuẩn và đế lau kết hợp), đảm bảo zero interference. Bàn giao kèm file STEP, ảnh render tách lớp và bản vẽ lắp 2D có bảng BOM.'
+          },
+          cover: './assets/cc01_vacuum.png',
+          gallery: [
+            {
+              src: './assets/cc01_vacuum.png',
+              bg: 'light',
+              caption: { en: 'Isometric assembly render — standard suction nozzle configuration', vi: 'Render Isometric — cấu hình đầu hút tiêu chuẩn' }
+            },
+            {
+              src: './assets/cc01_exploded.png',
+              bg: 'light',
+              caption: { en: 'Exploded view showcasing internal filter & enclosure packaging', vi: 'Hình chiếu bung thể hiện kết cấu lọc và vỏ lắp ráp' }
+            },
+            {
+              src: './assets/cc01_drawing.png',
+              bg: 'light',
+              caption: { en: '2D assembly drawing with auto-balloons and Bill of Materials (BOM)', vi: 'Bản vẽ lắp ráp 2D kèm Balloon và bảng kê vật tư (BOM)' }
+            }
+          ],
+          metrics: [
+            { label: { en: 'Configurations', vi: 'Cấu hình' }, value: '2 Modes', sub: 'Nozzle & Mop base' },
+            { label: { en: 'Interference', vi: 'Va chạm lắp ráp' }, value: '0', sub: 'Clearance verified' },
+            { label: { en: 'Neutral CAD', vi: 'Định dạng trung gian' }, value: 'STEP', sub: 'AP214 export' },
+            { label: { en: 'Documentation', vi: 'Hồ sơ bản vẽ' }, value: '2D + BOM', sub: 'Exploded & Balloon' }
+          ],
+          overview: {
+            en: 'Academic applied CAD project modeling enclosure shells, ergonomic handle, suction duct, swivel joint, locking pins, and internal electrical components with editable feature trees and verified multi-level mates.',
+            vi: 'Đồ án môn CAD ứng dụng dựng mô hình vỏ máy, tay cầm công thái học, ống hút, khớp xoay, chốt khóa và các chi tiết điện bên trong với cây thiết kế tham số chỉnh sửa được và ràng buộc lắp ráp hoàn chỉnh.'
+          },
+          deliverables: {
+            en: [
+              'Full parametric SOLIDWORKS part & dual-configuration assembly files',
+              'Neutral 3D CAD export (.STEP)',
+              'High-resolution Isometric, Exploded & Section View renders',
+              '2D assembly drawing with balloons & BOM'
+            ],
+            vi: [
+              'Bộ file chi tiết & cụm lắp ráp 2 cấu hình SOLIDWORKS tham số',
+              'File CAD 3D trung gian (.STEP)',
+              'Ảnh render độ phân giải cao: Isometric, tách lớp & mặt cắt',
+              'Bản vẽ lắp 2D kèm Balloon đánh số và bảng BOM'
+            ]
+          }
+        },
+        {
+          id: 'cc02',
+          code: 'CC_02',
+          category: 'cad',
+          date: { en: '2026 (Academic)', vi: '2026 (Học thuật)' },
+          tags: ['SOLIDWORKS', 'Kinematics', '2D Drawings'],
+          title: {
+            en: 'Mechanical End-Effector & Linkage Mechanism',
+            vi: 'Cơ cấu chấp hành cuối & thanh nối cơ khí'
+          },
+          summary: {
+            en: 'Compact mechanical linkage mechanism (jaws, mounting body, and linkage arms) validated for smooth kinematic motion and zero interference. Includes ISO 2D detail and assembly drawings with hole callouts, section views, and BOM.',
+            vi: 'Cơ cấu thanh nối gọn nhẹ (ngàm kẹp, thân gá, tay đòn) được kiểm tra động học trơn tru và zero interference. Đi kèm bộ bản vẽ chi tiết và lắp ráp 2D có ghi chú lỗ, mặt cắt và bảng kê BOM.'
+          },
+          cover: './assets/cc02_linkage.png',
+          gallery: [
+            {
+              src: './assets/cc02_linkage.png',
+              bg: 'light',
+              caption: { en: 'Isometric view — assembled end-effector & linkage mechanism', vi: 'Phối cảnh Isometric — cụm chấp hành cuối & thanh nối hoàn chỉnh' }
+            },
+            {
+              src: './assets/cc02_exploded.png',
+              bg: 'light',
+              caption: { en: 'Exploded assembly highlighting joint and mounting interfaces', vi: 'Hình chiếu tách lớp thể hiện các khớp và mặt lắp ghép' }
+            },
+            {
+              src: './assets/cc02_drawing.png',
+              bg: 'light',
+              caption: { en: '2D detail drawing (Link3b) — ISO 2768-mK orthographic views', vi: 'Bản vẽ chế tạo chi tiết (Link3b) — hình chiếu ISO 2768-mK' }
+            }
+          ],
+          metrics: [
+            { label: { en: 'Kinematic Fit', vi: 'Kiểm tra động học' }, value: 'Pass', sub: 'Zero interference' },
+            { label: { en: 'Tolerance Std', vi: 'Chuẩn dung sai' }, value: 'ISO 2768', sub: 'Class mK (MMGS)' },
+            { label: { en: 'Neutral CAD', vi: 'Định dạng trung gian' }, value: 'STEP', sub: 'AP214 export' },
+            { label: { en: '2D Drawings', vi: 'Bản vẽ 2D' }, value: 'Detail+ASM', sub: 'Sections & BOM' }
+          ],
+          overview: {
+            en: 'Academic mechanical design project focused on concentric and coincident joint mating, pin clearance verification across operating positions, and manufacturing-ready 2D documentation.',
+            vi: 'Đồ án thiết kế cơ khí tập trung vào ràng buộc khớp đồng tâm/tiếp xúc, kiểm tra khe hở chốt qua hành trình làm việc và hoàn thiện hồ sơ bản vẽ chế tạo 2D.'
+          },
+          deliverables: {
+            en: [
+              'Parametric SOLIDWORKS parts & kinematic assembly',
+              'Neutral 3D assembly file (.STEP)',
+              'Isometric & Exploded View renders',
+              '2D detail (Link3b) and assembly drawings with BOM'
+            ],
+            vi: [
+              'Bộ file chi tiết & cụm lắp ráp động học SOLIDWORKS',
+              'File lắp ráp 3D trung gian (.STEP)',
+              'Ảnh render Isometric và hình chiếu bung',
+              'Bản vẽ chế tạo chi tiết (Link3b) & bản vẽ lắp kèm BOM'
+            ]
+          }
+        }
+      ];
+
+      let currentLang = 'en';
+      let currentFilter = 'all';
+      let activeProjectId = null;
+      let activeGalleryIdx = 0;
+
+      try {
+        const savedLang = localStorage.getItem('lang');
+        if (savedLang === 'vi' || savedLang === 'en') currentLang = savedLang;
+      } catch (e) {}
+
+      const htmlEl = document.documentElement;
+      const projectsGrid = document.getElementById('projectsGrid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const modal = document.getElementById('projectModal');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      async function copyText(text, toastKey) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast(I18N[currentLang][toastKey] || text);
+        } catch (e) {
+          showToast(text);
+        }
+      }
+
+      function renderProjects() {
+        const list = currentFilter === 'all'
+          ? PROJECTS
+          : PROJECTS.filter(p => p.category === currentFilter);
+
+        projectsGrid.innerHTML = list.map(p => `
+          <article class="card-surface group flex flex-col bg-white dark:bg-[#1e293b] rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none dark:hover:shadow-2xl dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40">
+            <button type="button" data-open="${p.id}" class="block w-full aspect-[16/9] bg-white overflow-hidden border-b border-slate-100 dark:border-slate-700/50 focus:outline-none">
+              <img src="${p.cover}" alt="${p.title[currentLang]}" loading="lazy"
+                class="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]" />
+            </button>
+
+            <div class="flex flex-col flex-1 p-7 text-left">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8]">${p.code}</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${p.date[currentLang]}</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-3 leading-snug">
+                ${p.title[currentLang]}
+              </h3>
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 text-left">
+                ${p.summary[currentLang]}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                ${p.tags.map(tag => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300">${tag}</span>`).join('')}
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700/50">
+                <button type="button" data-open="${p.id}"
+                  class="inline-flex items-center gap-2 text-sm font-semibold accent-text hover:opacity-80 transition-opacity">
+                  <span>${I18N[currentLang]['card.explore']}</span>
+                  <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m13 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        projectsGrid.querySelectorAll('[data-open]').forEach(btn => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-open')));
+        });
+      }
+
+      function updateFilterStyles() {
+        filterBtns.forEach(btn => {
+          const isActive = btn.getAttribute('data-filter') === currentFilter;
+          btn.setAttribute('aria-selected', String(isActive));
+          if (isActive) {
+            btn.className = 'filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-[#0284c7] dark:bg-[#38bdf8] text-white dark:text-slate-950 shadow-sm';
+          } else {
+            btn.className = 'filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8]';
+          }
+        });
+      }
+
+      function renderModalGallery(project) {
+        const item = project.gallery[activeGalleryIdx] || project.gallery[0];
+        const frame = document.getElementById('modalImageFrame');
+        const mainImg = document.getElementById('modalMainImg');
+        const caption = document.getElementById('modalImgCaption');
+
+        frame.className = `rounded-xl overflow-hidden ${item.bg === 'dark' ? 'bg-[#1e1e1e]' : 'bg-white'} ring-1 ring-slate-200 dark:ring-slate-700/60 aspect-[16/9] flex items-center justify-center p-2`;
+        mainImg.src = item.src;
+        mainImg.alt = item.caption[currentLang];
+        caption.textContent = item.caption[currentLang];
+
+        const thumbs = document.getElementById('modalThumbs');
+        thumbs.innerHTML = project.gallery.map((g, idx) => `
+          <button type="button" data-idx="${idx}"
+            class="rounded-lg overflow-hidden aspect-[16/10] ${g.bg === 'dark' ? 'bg-[#1e1e1e]' : 'bg-white'} p-1 transition-all ${idx === activeGalleryIdx ? 'ring-2 ring-[#0284c7] dark:ring-[#38bdf8]' : 'ring-1 ring-slate-200 dark:ring-slate-700/60 opacity-75 hover:opacity-100'}">
+            <img src="${g.src}" alt="${g.caption[currentLang]}" class="w-full h-full object-contain" />
+          </button>
+        `).join('');
+
+        thumbs.querySelectorAll('[data-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeGalleryIdx = Number(btn.getAttribute('data-idx'));
+            renderModalGallery(project);
+          });
+        });
+      }
+
+      function populateModal(project) {
+        document.getElementById('modalCode').textContent = project.code;
+        document.getElementById('modalDate').textContent = project.date[currentLang];
+        document.getElementById('modalTitle').textContent = project.title[currentLang];
+        document.getElementById('modalOverview').textContent = project.overview[currentLang];
+
+        document.getElementById('modalTags').innerHTML = project.tags.map(t =>
+          `<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`
+        ).join('');
+
+        document.getElementById('modalMetrics').innerHTML = project.metrics.map(m => `
+          <div class="rounded-xl p-3.5 bg-slate-50 dark:bg-slate-800/70 ring-1 ring-slate-200/70 dark:ring-slate-700/50">
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">${m.label[currentLang]}</p>
+            <p class="text-base font-mono font-bold text-slate-900 dark:text-white">${m.value}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${m.sub}</p>
+          </div>
+        `).join('');
+
+        document.getElementById('modalDeliverables').innerHTML = project.deliverables[currentLang].map(d => `
+          <li class="flex items-start gap-2">
+            <span class="accent-text mt-1 shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span>${d}</span>
+          </li>
+        `).join('');
+
+        renderModalGallery(project);
+      }
+
+      function openModal(id) {
+        const project = PROJECTS.find(p => p.id === id);
+        if (!project) return;
+        activeProjectId = id;
+        activeGalleryIdx = 0;
+        populateModal(project);
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+        activeProjectId = null;
+      }
+
+      function applyLanguage() {
+        htmlEl.setAttribute('lang', currentLang);
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[currentLang][key]) {
+            el.textContent = I18N[currentLang][key];
+          }
+        });
+        const label = currentLang === 'en' ? 'VI / EN' : 'EN / VI';
+        document.getElementById('langToggle').textContent = label;
+        document.getElementById('langToggleMobile').textContent = label;
+
+        renderProjects();
+        if (activeProjectId) {
+          const p = PROJECTS.find(item => item.id === activeProjectId);
+          if (p) populateModal(p);
+        }
+      }
+
+      function toggleTheme() {
+        const isDark = htmlEl.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      function toggleLanguage() {
+        currentLang = currentLang === 'en' ? 'vi' : 'en';
+        try {
+          localStorage.setItem('lang', currentLang);
+        } catch (e) {}
+        applyLanguage();
+      }
+
+      // Wire events
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+      document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+      document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+      document.getElementById('langToggleMobile').addEventListener('click', toggleLanguage);
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = !mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter');
+          updateFilterStyles();
+          renderProjects();
+        });
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          const type = btn.getAttribute('data-copy-type');
+          copyText(text, type === 'cswp' ? 'toast.cswp' : 'toast.email');
+        });
+      });
+
+      modalBackdrop.addEventListener('click', closeModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Scroll reveal observer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+
+      // Initialize
+      updateFilterStyles();
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
