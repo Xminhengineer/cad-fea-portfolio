@@ -113,6 +113,41 @@
     #lightboxStage.is-dragging #lightboxImg {
       transition: none;
     }
+
+    .modal-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 #f1f5f9;
+    }
+    .modal-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+      border: 2px solid #f1f5f9;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    html.dark .modal-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #475569 #1e293b;
+    }
+    html.dark .modal-scroll::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    html.dark .modal-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+      border: 2px solid #1e293b;
+    }
+    html.dark .modal-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
   </style>
 </head>
 
@@ -209,41 +244,64 @@
     <section id="about" class="hero-bg relative min-h-screen flex items-center pt-16 overflow-hidden">
       <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative max-w-6xl mx-auto px-6 py-24 w-full">
-        <div class="max-w-3xl text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-white/75 dark:bg-slate-900/60 text-[#0284c7] dark:text-[#38bdf8] ring-1 ring-sky-200 dark:ring-sky-500/30 mb-8 backdrop-blur-sm">
-            <span class="w-2 h-2 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]"></span>
-            <span data-i18n="hero.badge">CSWP Certified · Ho Chi Minh City, Vietnam</span>
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-20 lg:py-24 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+          <!-- Left Column: Intro & CTAs -->
+          <div class="lg:col-span-7 text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-white/75 dark:bg-slate-900/60 text-[#0284c7] dark:text-[#38bdf8] ring-1 ring-sky-200 dark:ring-sky-500/30 mb-8 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-[#0284c7] dark:bg-[#38bdf8]"></span>
+              <span data-i18n="hero.badge">CSWP Certified · Ho Chi Minh City, Vietnam</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-5">
+              Mai Xuân Minh
+            </h1>
+
+            <p data-i18n="hero.subtitle" class="text-xl sm:text-2xl font-semibold accent-text tracking-tight mb-6">
+              Mechanical CAD &amp; ANSYS FEA Engineer
+            </p>
+
+            <p data-i18n="hero.bio" class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl mb-10 text-left">
+              Engineering Mechanics Honor Program undergraduate at HCMUT (GPA 3.5/4.0) and undergraduate researcher at CMO Lab. CSWP-certified designer delivering parametric SOLIDWORKS models, ISO manufacturing drawings, and verified ANSYS Workbench simulations.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#projects"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-[#0284c7] dark:bg-[#38bdf8] text-white dark:text-slate-950 shadow-lg shadow-sky-600/20 dark:shadow-sky-400/20 hover:bg-sky-700 dark:hover:bg-sky-300 transition-all duration-200 hover:-translate-y-0.5">
+                <span data-i18n="hero.ctaProjects">View Projects</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a href="#contact"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-800/70 text-slate-800 dark:text-white ring-1 ring-slate-300/80 dark:ring-slate-600/70 hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] hover:text-[#0284c7] dark:hover:text-[#38bdf8] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5">
+                <span data-i18n="hero.ctaContact">Contact Me</span>
+              </a>
+              <a href="assets/Mai_Xuan_Minh_CV.pdf" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-sky-50/90 dark:bg-sky-500/15 text-[#0284c7] dark:text-[#38bdf8] ring-1 ring-sky-300/80 dark:ring-sky-400/35 hover:bg-sky-100 dark:hover:bg-sky-500/25 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-i18n="hero.ctaCv">Download CV</span>
+              </a>
+            </div>
           </div>
 
-          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1] mb-5">
-            Mai Xuân Minh
-          </h1>
-
-          <p data-i18n="hero.subtitle" class="text-xl sm:text-2xl font-semibold accent-text tracking-tight mb-6">
-            Mechanical CAD &amp; ANSYS FEA Engineer
-          </p>
-
-          <p data-i18n="hero.bio" class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl mb-10 text-left">
-            Engineering Mechanics Honor Program undergraduate at HCMUT (GPA 3.5/4.0) and undergraduate researcher at CMO Lab. CSWP-certified designer delivering parametric SOLIDWORKS models, ISO manufacturing drawings, and verified ANSYS Workbench simulations.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="#projects"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-[#0284c7] dark:bg-[#38bdf8] text-white dark:text-slate-950 shadow-lg shadow-sky-600/20 dark:shadow-sky-400/20 hover:bg-sky-700 dark:hover:bg-sky-300 transition-all duration-200 hover:-translate-y-0.5">
-              <span data-i18n="hero.ctaProjects">View Projects</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m13 5 7 7-7 7"></path>
-              </svg>
-            </a>
-            <a href="#contact"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-800/70 text-slate-800 dark:text-white ring-1 ring-slate-300/80 dark:ring-slate-600/70 hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] hover:text-[#0284c7] dark:hover:text-[#38bdf8] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5">
-              <span data-i18n="hero.ctaContact">Contact Me</span>
-            </a>
+          <!-- Right Column: Portrait -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-64 sm:w-72 lg:w-80 aspect-[3/4] rounded-2xl overflow-hidden ring-2 ring-sky-400/30 shadow-2xl shadow-sky-950/20 dark:shadow-sky-950/60 bg-slate-200 dark:bg-slate-800">
+              <img src="assets/avatar.jpg" alt="Mai Xuân Minh" decoding="async"
+                class="w-full h-full object-cover object-top" />
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Smooth bottom gradient fade into page background -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-b from-transparent to-[#f8fafc] dark:to-[#0f172a]" aria-hidden="true"></div>
     </section>
 
     <!-- 2. Experience & Education (#experience) -->
@@ -312,7 +370,7 @@
 
             <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-7 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <h4 class="text-lg font-semibold text-slate-900 dark:text-white">Ho Chi Minh City University of Technology (HCMUT) – VNU-HCM</h4>
+                <h4 data-i18n="edu.school" class="text-lg font-semibold text-slate-900 dark:text-white">Ho Chi Minh City University of Technology (HCMUT) – VNU-HCM</h4>
                 <span data-i18n="edu.date" class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8]">Sep 2024 – Expected Oct 2028</span>
               </div>
               <p data-i18n="edu.program" class="text-sm font-medium accent-text mb-4">Engineering Mechanics — Honor Program (Faculty of Applied Science)</p>
@@ -394,7 +452,7 @@
                   </span>
                   <div>
                     <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Certified SOLIDWORKS Professional (CSWP)</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Dassault Systèmes · Jan 2026</p>
+                    <p data-i18n="cert.cswpIssuer" class="text-sm text-slate-500 dark:text-slate-400">Dassault Systèmes · Jan 2026</p>
                   </div>
                 </div>
               </div>
@@ -430,6 +488,25 @@
               </div>
               <p data-i18n="cert.honorDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
                 Selected for the Engineering Mechanics Honor Program with focus on computational mechanics, structural dynamics, and finite element methods.
+              </p>
+            </article>
+
+            <!-- Technical English & Documentation Card -->
+            <article class="reveal card-surface bg-white dark:bg-[#1e293b] rounded-xl p-7 shadow-sm hover:shadow-md dark:shadow-none dark:hover:shadow-lg dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40 text-left">
+              <div class="flex items-center gap-3.5 mb-3">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-[#0284c7] dark:text-[#38bdf8] shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="cert.langTitle" class="text-lg font-semibold text-slate-900 dark:text-white">Technical English &amp; Documentation</h3>
+                  <p data-i18n="cert.langSub" class="text-sm text-slate-500 dark:text-slate-400">Academic Research &amp; International Standards</p>
+                </div>
+              </div>
+              <p data-i18n="cert.langDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                Proficient in reading scientific papers, ISO engineering standards, and technical reports.
               </p>
             </article>
           </div>
@@ -565,6 +642,50 @@
               </a>
             </li>
 
+            <!-- GrabCAD Library -->
+            <li class="flex items-center gap-3.5">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z"></path>
+                  <path d="M12 12L20.5 7.25M12 12V21.5M12 12L3.5 7.25"></path>
+                </svg>
+              </span>
+              <a href="https://grabcad.com/minh.mai-14" target="_blank" rel="noopener noreferrer"
+                class="text-slate-700 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors font-medium">
+                <span data-i18n="contact.grabcad">GrabCAD Library</span> <span class="text-slate-400 font-mono text-xs">(grabcad.com/minh.mai-14)</span>
+              </a>
+            </li>
+
+            <!-- GitHub -->
+            <li class="flex items-center gap-3.5">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </span>
+              <a href="https://github.com/xminhengineer" target="_blank" rel="noopener noreferrer"
+                class="text-slate-700 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors font-medium">
+                github.com/xminhengineer
+              </a>
+            </li>
+
+            <!-- Download CV -->
+            <li class="flex items-center gap-3.5">
+              <span class="accent-text shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+              </span>
+              <a href="assets/Mai_Xuan_Minh_CV.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-700 dark:text-slate-200 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors font-medium">
+                <span data-i18n="hero.ctaCv">Download CV</span>
+              </a>
+            </li>
+
             <!-- Location -->
             <li class="flex items-center gap-3.5">
               <span class="accent-text shrink-0">
@@ -573,7 +694,7 @@
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
               </span>
-              <span class="text-slate-700 dark:text-slate-200 font-medium">Ho Chi Minh City, Vietnam</span>
+              <span data-i18n="contact.location" class="text-slate-700 dark:text-slate-200 font-medium">Ho Chi Minh City, Vietnam</span>
             </li>
           </ul>
         </div>
@@ -594,14 +715,14 @@
               <p data-i18n="footer.role" class="text-xs text-slate-500 dark:text-slate-400">Mechanical CAD &amp; ANSYS FEA Engineer</p>
             </div>
           </div>
-          <p class="text-sm text-slate-500 dark:text-slate-400">
+          <p data-i18n="footer.copyright" class="text-sm text-slate-500 dark:text-slate-400">
             © 2026 Mai Xuân Minh. All rights reserved.
           </p>
         </div>
       </div>
 
       <!-- Bottom Centered Icons -->
-      <div class="pt-8 flex items-center justify-center gap-4">
+      <div class="pt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
         <a href="tel:+84789473147" aria-label="Phone"
           class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -631,6 +752,29 @@
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
         </a>
+        <a href="https://grabcad.com/minh.mai-14" target="_blank" rel="noopener noreferrer" aria-label="GrabCAD Library"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20.5 7.25V16.75L12 21.5L3.5 16.75V7.25L12 2.5Z"></path>
+            <path d="M12 12L20.5 7.25M12 12V21.5M12 12L3.5 7.25"></path>
+          </svg>
+        </a>
+        <a href="https://github.com/xminhengineer" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+        </a>
+        <a href="assets/Mai_Xuan_Minh_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF)"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-[#1e293b] text-slate-600 dark:text-slate-300 ring-1 ring-slate-200 dark:ring-slate-700/60 hover:text-[#0284c7] dark:hover:text-[#38bdf8] hover:ring-[#0284c7] dark:hover:ring-[#38bdf8] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 18 15 15"></polyline>
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
@@ -638,7 +782,7 @@
   <!-- Project Details Modal -->
   <div id="projectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-slate-950/75"></div>
-    <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1e293b] shadow-2xl ring-1 ring-slate-200 dark:ring-slate-700/60">
+    <div class="modal-scroll relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#1e293b] shadow-2xl ring-1 ring-slate-200 dark:ring-slate-700/60">
       <!-- Modal Header -->
       <div class="sticky top-0 z-20 flex items-start justify-between gap-4 px-5 sm:px-8 py-4 bg-white/95 dark:bg-[#1e293b]/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700/60">
         <div class="text-left">
@@ -677,7 +821,7 @@
         <!-- Active Gallery Image -->
         <div>
           <div id="modalImageFrame" class="relative group rounded-xl overflow-hidden bg-white ring-1 ring-slate-200 dark:ring-slate-700/60 aspect-[16/9] flex items-center justify-center p-2">
-            <img id="modalMainImg" src="" alt="" class="w-full h-full object-contain cursor-zoom-in select-none" />
+            <img id="modalMainImg" src="" alt="" decoding="async" class="w-full h-full object-contain cursor-zoom-in select-none" />
 
             <!-- Prev / Next Overlay Arrows -->
             <button id="modalPrevBtn" type="button" aria-label="Previous image"
@@ -693,17 +837,19 @@
               </svg>
             </button>
 
-            <!-- Counter & Hint Badge -->
-            <span id="modalCounter" class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-900/70 text-white backdrop-blur-sm"></span>
-            <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-900/70 text-white backdrop-blur-sm flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                <line x1="11" y1="8" x2="11" y2="14"></line>
-                <line x1="8" y1="11" x2="14" y2="11"></line>
-              </svg>
-              <span data-i18n="modal.clickZoom">Click image to zoom</span>
-            </span>
+            <!-- Counter & Hint Badge (bottom-right to avoid overlapping Static Structural label) -->
+            <div class="pointer-events-none absolute bottom-3 right-3 flex items-center gap-2">
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium bg-slate-900/70 text-white backdrop-blur-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                <span data-i18n="modal.clickZoom">Click image to zoom</span>
+              </span>
+              <span id="modalCounter" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-slate-900/75 text-white backdrop-blur-sm"></span>
+            </div>
           </div>
           <p id="modalImgCaption" class="mt-2.5 text-xs text-slate-500 dark:text-slate-400"></p>
 
@@ -763,7 +909,7 @@
 
     <!-- Stage -->
     <div id="lightboxStage" class="relative flex-1 flex items-center justify-center overflow-hidden p-4 cursor-zoom-in">
-      <img id="lightboxImg" src="" alt="" draggable="false"
+      <img id="lightboxImg" src="" alt="" draggable="false" decoding="async"
         class="max-w-full max-h-full object-contain rounded-lg shadow-2xl" />
 
       <button id="lbPrev" type="button" aria-label="Previous image"
@@ -805,6 +951,7 @@
           'hero.bio': 'Engineering Mechanics Honor Program undergraduate at HCMUT (GPA 3.5/4.0) and undergraduate researcher at CMO Lab. CSWP-certified designer delivering parametric SOLIDWORKS models, ISO manufacturing drawings, and verified ANSYS Workbench simulations.',
           'hero.ctaProjects': 'View Projects',
           'hero.ctaContact': 'Contact Me',
+          'hero.ctaCv': 'Download CV',
           'exp.eyebrow': 'Background',
           'exp.title': 'Experience & Education',
           'exp.colExp': 'Experience',
@@ -816,6 +963,7 @@
           'exp.freeDate': '2026 – Present',
           'exp.freeRole': 'CSWP SOLIDWORKS Designer & Simulation Engineer',
           'exp.freeDesc': 'Delivering parametric 3D SOLIDWORKS modeling, reverse engineering, and ISO 2D manufacturing drawings with BOM. Performing static, modal, harmonic, and eigenvalue buckling FEA in ANSYS Workbench.',
+          'edu.school': 'Ho Chi Minh City University of Technology (HCMUT) – VNU-HCM',
           'edu.date': 'Sep 2024 – Expected Oct 2028',
           'edu.program': 'Engineering Mechanics — Honor Program (Faculty of Applied Science)',
           'edu.coursesLabel': 'Core Coursework',
@@ -833,10 +981,14 @@
           'cert.eyebrow': 'Credentials & Stack',
           'cert.title': 'Certifications & Skills',
           'cert.idLabel': 'Credential ID:',
+          'cert.cswpIssuer': 'Dassault Systèmes · Jan 2026',
           'cert.copyId': 'Copy ID',
           'cert.honorTitle': 'Honor Program (GPA 3.5 / 4.0)',
           'cert.honorSub': 'Faculty of Applied Science · HCMUT (2024 – 2028)',
           'cert.honorDesc': 'Selected for the Engineering Mechanics Honor Program with focus on computational mechanics, structural dynamics, and finite element methods.',
+          'cert.langTitle': 'Technical English & Documentation',
+          'cert.langSub': 'Academic Research & International Standards',
+          'cert.langDesc': 'Proficient in reading scientific papers, ISO engineering standards, and technical reports.',
           'skill.sw': 'Parametric 3D parts, assemblies, reverse engineering, and ISO 2D drawings with BOM.',
           'skill.ansys': 'Static, modal, harmonic, and buckling FEA with mesh convergence and contact studies.',
           'skill.matlab': 'Vibration modeling, Simscape multiphysics systems, and frequency-response analysis.',
@@ -844,7 +996,10 @@
           'contact.eyebrow': 'Get In Touch',
           'contact.title': 'Contact',
           'contact.copy': 'Copy',
+          'contact.grabcad': 'GrabCAD Library',
+          'contact.location': 'Ho Chi Minh City, Vietnam',
           'footer.role': 'Mechanical CAD & ANSYS FEA Engineer',
+          'footer.copyright': '© 2026 Mai Xuân Minh. All rights reserved.',
           'modal.zoomBtn': 'Zoom Fullscreen',
           'modal.clickZoom': 'Click image to zoom',
           'modal.metricsTitle': 'Key Results',
@@ -870,6 +1025,7 @@
           'hero.bio': 'Sinh viên Chương trình Kỹ sư Tài năng ngành Cơ Kỹ Thuật tại ĐH Bách Khoa TP.HCM (GPA 3.5/4.0) và thành viên nghiên cứu tại CMO Lab. Kỹ sư đạt chứng chỉ CSWP chuyên thiết kế SOLIDWORKS tham số, bản vẽ chế tạo ISO và mô phỏng kiểm bền ANSYS Workbench.',
           'hero.ctaProjects': 'Xem dự án',
           'hero.ctaContact': 'Liên hệ',
+          'hero.ctaCv': 'Tải CV (PDF)',
           'exp.eyebrow': 'Hồ sơ năng lực',
           'exp.title': 'Kinh nghiệm & Học vấn',
           'exp.colExp': 'Kinh nghiệm',
@@ -881,6 +1037,7 @@
           'exp.freeDate': '2026 – Hiện tại',
           'exp.freeRole': 'Kỹ sư thiết kế SOLIDWORKS (CSWP) & Mô phỏng',
           'exp.freeDesc': 'Thực hiện mô hình 3D tham số SOLIDWORKS, thiết kế ngược và bản vẽ chế tạo ISO 2D kèm BOM. Phân tích tĩnh, modal, harmonic và buckling trên ANSYS Workbench.',
+          'edu.school': 'Trường ĐH Bách Khoa TP.HCM (HCMUT) – ĐHQG-HCM',
           'edu.date': '09/2024 – Dự kiến 10/2028',
           'edu.program': 'Cơ Kỹ Thuật — Chương trình Kỹ sư Tài năng (Khoa Khoa học Ứng dụng)',
           'edu.coursesLabel': 'Môn học cốt lõi',
@@ -898,10 +1055,14 @@
           'cert.eyebrow': 'Chứng chỉ & Công cụ',
           'cert.title': 'Chứng chỉ & Kỹ năng',
           'cert.idLabel': 'Mã chứng chỉ:',
-          'cert.copyId': 'Copy ID',
+          'cert.cswpIssuer': 'Dassault Systèmes · 01/2026',
+          'cert.copyId': 'Sao chép mã',
           'cert.honorTitle': 'Chương trình Tài năng (GPA 3.5 / 4.0)',
           'cert.honorSub': 'Khoa Khoa học Ứng dụng · HCMUT (2024 – 2028)',
           'cert.honorDesc': 'Đào tạo chuyên sâu ngành Cơ Kỹ Thuật với định hướng cơ học tính toán, động lực học kết cấu và phương pháp phần tử hữu hạn.',
+          'cert.langTitle': 'Năng lực Tiếng Anh Kỹ thuật & Đọc hiểu Tài liệu',
+          'cert.langSub': 'Nghiên cứu Khoa học & Tiêu chuẩn Quốc tế',
+          'cert.langDesc': 'Thành thạo đọc hiểu bài báo khoa học, tiêu chuẩn ISO và báo cáo kỹ thuật.',
           'skill.sw': 'Mô hình chi tiết & cụm lắp ráp 3D tham số, thiết kế ngược và bản vẽ ISO 2D kèm BOM.',
           'skill.ansys': 'Phân tích FEA tĩnh, modal, harmonic, buckling kèm kiểm tra hội tụ lưới và tiếp xúc.',
           'skill.matlab': 'Mô hình hóa dao động, hệ đa vật lý Simscape và phân tích đáp ứng tần số.',
@@ -909,7 +1070,10 @@
           'contact.eyebrow': 'Kết nối',
           'contact.title': 'Liên hệ',
           'contact.copy': 'Sao chép',
+          'contact.grabcad': 'Thư viện GrabCAD',
+          'contact.location': 'TP. Hồ Chí Minh, Việt Nam',
           'footer.role': 'Kỹ sư CAD Cơ khí & Mô phỏng ANSYS FEA',
+          'footer.copyright': '© 2026 Mai Xuân Minh. Bảo lưu mọi quyền.',
           'modal.zoomBtn': 'Phóng to toàn màn hình',
           'modal.clickZoom': 'Bấm vào ảnh để phóng to',
           'modal.metricsTitle': 'Kết quả chính',
@@ -958,9 +1122,9 @@
           ],
           metrics: [
             { label: { en: '50 Hz Vibration', vi: 'Rung tại 50 Hz' }, value: '-62.0%', sub: '0.2664 → 0.1012 mm' },
-            { label: { en: 'Dynamic Stress', vi: 'Ứng suất động 50 Hz' }, value: '7.58 MPa', sub: 'Static: 29.51 MPa' },
-            { label: { en: 'Buckling Factor', vi: 'Hệ số ổn định' }, value: 'LM1 = 39.74', sub: 'Target ≥ 5.0' },
-            { label: { en: 'Resonance Band', vi: 'Dải 40–60 Hz' }, value: 'Cleared', sub: '28.1 → 72.7 Hz' }
+            { label: { en: 'Dynamic Stress', vi: 'Ứng suất động 50 Hz' }, value: '7.58 MPa', sub: { en: 'Static: 29.51 MPa', vi: 'Tĩnh: 29.51 MPa' } },
+            { label: { en: 'Buckling Factor', vi: 'Hệ số ổn định' }, value: 'LM1 = 39.74', sub: { en: 'Target ≥ 5.0', vi: 'Mục tiêu ≥ 5.0' } },
+            { label: { en: 'Resonance Band', vi: 'Dải 40–60 Hz' }, value: { en: 'Cleared', vi: 'Đã thoát' }, sub: '28.1 → 72.7 Hz' }
           ],
           specs: [
             { k: { en: 'Dimensions (mm)', vi: 'Kích thước chính (mm)' }, v: { en: 'Assembly 520 × 380 × 160 · Frame 460 × 320 × 123 (t = 8) · Base 520 × 380 × 12', vi: 'Tổng 520 × 380 × 160 · Khung 460 × 320 × 123 (t = 8) · Đế 520 × 380 × 12' } },
@@ -974,7 +1138,7 @@
             { type: 'STEP', size: '184 KB', href: './assets/files/P02_Motor_Mounting_Frame_Rev2.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
             { type: 'PDF', size: '85 KB', href: './assets/files/P02_DRW-201_Upper_Frame_Weldment.pdf', download: false, label: { en: 'DRW-201 Weldment', vi: 'Bản vẽ DRW-201' } },
             { type: 'PDF', size: '58 KB', href: './assets/files/P02_DRW-000_Frame_Assembly_BOM.pdf', download: false, label: { en: 'DRW-000 Assembly BOM', vi: 'Bản vẽ lắp DRW-000' } },
-            { type: 'PNG', size: '502 KB', href: './assets/p02_drawing.png', download: false, label: { en: 'DRW-201 (300 DPI)', vi: 'DRW-201 (300 DPI)' } }
+            { type: 'PNG', size: '207 KB', href: './assets/p02_drawing.png', download: false, label: { en: 'DRW-201 (300 DPI)', vi: 'DRW-201 (300 DPI)' } }
           ]
         },
         {
@@ -982,7 +1146,7 @@
           code: 'P01',
           category: 'fea',
           date: { en: 'Dec 2026', vi: '12/2026' },
-          tags: ['SOLIDWORKS', 'ANSYS Workbench', 'Mesh Study'],
+          tags: ['SOLIDWORKS', 'ANSYS Workbench', { en: 'Mesh Study', vi: 'Khảo sát hội tụ lưới' }],
           title: {
             en: 'Bolted Flange Cantilever Bracket',
             vi: 'Giá đỡ công-xôn mặt bích ghép bu-lông'
@@ -1006,10 +1170,10 @@
             { src: './assets/p01_contact.png', group: 'ansys', bg: 'ansys', label: { en: 'Contact Pressure', vi: 'Áp suất tiếp xúc' }, caption: { en: 'Flange Contact (Z = 0, μ = 0.20) — 32.08 MPa max pressure, 0.000 mm max gap', vi: 'Tiếp xúc mặt bích (Z = 0, μ = 0.20) — áp suất 32.08 MPa, hở 0.000 mm' } }
           ],
           metrics: [
-            { label: { en: 'Arm Peak Stress', vi: 'Ứng suất nhánh gân' }, value: '111.8 MPa', sub: 'SF = 2.24 (Hole: 127.8)' },
-            { label: { en: 'Max Deflection', vi: 'Chuyển vị cực đại' }, value: '0.306 mm', sub: '-78.1% vs. Rev 1' },
-            { label: { en: 'Flange Gap', vi: 'Khe hở mặt bích' }, value: '0.000 mm', sub: 'Bolt: 69.3% proof' },
-            { label: { en: 'Mesh Study', vi: 'Khảo sát lưới' }, value: '3 Levels', sub: '35.2k → 105.3k nodes' }
+            { label: { en: 'Arm Peak Stress', vi: 'Ứng suất nhánh gân' }, value: '111.8 MPa', sub: { en: 'SF = 2.24 (Hole: 127.8)', vi: 'SF = 2.24 (Lỗ: 127.8)' } },
+            { label: { en: 'Max Deflection', vi: 'Chuyển vị cực đại' }, value: '0.306 mm', sub: { en: '-78.1% vs. Rev 1', vi: '-78.1% so với Rev 1' } },
+            { label: { en: 'Flange Gap', vi: 'Khe hở mặt bích' }, value: '0.000 mm', sub: { en: 'Bolt: 69.3% proof', vi: 'Bu-lông: 69.3% giới hạn' } },
+            { label: { en: 'Mesh Study', vi: 'Khảo sát hội tụ lưới' }, value: { en: '3 Levels', vi: '3 mức lưới' }, sub: { en: '35.2k → 105.3k nodes', vi: '35.2k → 105.3k nút' } }
           ],
           specs: [
             { k: { en: 'Dimensions (mm)', vi: 'Kích thước chính (mm)' }, v: { en: 'Flange 140 × 140 × 16 · Holes 90 × 90 (4× Ø11) · Reach 180 · Boss Ø46 / Ø25 H7', vi: 'Bích 140 × 140 × 16 · Lỗ 90 × 90 (4× Ø11) · Vươn 180 · Ổ chốt Ø46 / Ø25 H7' } },
@@ -1023,7 +1187,7 @@
             { type: 'STEP', size: '274 KB', href: './assets/files/P01_Bolted_Flange_Bracket_Rev3.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
             { type: 'PDF', size: '63 KB', href: './assets/files/P01_DRW-101_Cantilever_Bracket.pdf', download: false, label: { en: 'DRW-101 Bracket', vi: 'Bản vẽ DRW-101' } },
             { type: 'PDF', size: '130 KB', href: './assets/files/P01_DRW-000_Assembly_BOM.pdf', download: false, label: { en: 'DRW-000 Assembly BOM', vi: 'Bản vẽ lắp DRW-000' } },
-            { type: 'PNG', size: '626 KB', href: './assets/p01_drawing.png', download: false, label: { en: 'DRW-101 (300 DPI)', vi: 'DRW-101 (300 DPI)' } }
+            { type: 'PNG', size: '224 KB', href: './assets/p01_drawing.png', download: false, label: { en: 'DRW-101 (300 DPI)', vi: 'DRW-101 (300 DPI)' } }
           ]
         },
         {
@@ -1031,14 +1195,14 @@
           code: 'CC_01',
           category: 'cad',
           date: { en: '2026 (Academic)', vi: '2026 (Học thuật)' },
-          tags: ['SOLIDWORKS', 'Reverse Engineering', 'STEP & BOM'],
+          tags: ['SOLIDWORKS', { en: 'Reverse Engineering', vi: 'Thiết kế ngược' }, { en: 'STEP & BOM', vi: 'Xuất STEP & BOM' }],
           title: {
             en: 'Mini Handheld Vacuum Cleaner',
             vi: 'Máy hút bụi cầm tay mini'
           },
           summary: {
             en: 'Reverse-engineered multi-part assembly featuring two interchangeable configurations (suction nozzle and mop base) with zero interference. Includes neutral STEP file, exploded/section renders, and 2D assembly drawing with BOM.',
-            vi: 'Cụm lắp ráp thiết kế ngược nhiều chi tiết với 2 cấu hình thay thế (đầu hút tiêu chuẩn và đế lau kết hợp), đảm bảo zero interference. Bàn giao kèm file STEP, ảnh tách lớp/mặt cắt và bản vẽ lắp 2D có bảng BOM.'
+            vi: 'Cụm lắp ráp thiết kế ngược nhiều chi tiết với 2 cấu hình thay thế (đầu hút tiêu chuẩn và đế lau kết hợp), đảm bảo không va chạm. Bàn giao kèm file STEP, ảnh tách lớp/mặt cắt và bản vẽ lắp 2D có bảng BOM.'
           },
           cover: './assets/cc01_vacuum.png',
           gallery: [
@@ -1049,10 +1213,10 @@
             { src: './assets/cc01_drawing.png', group: 'cad2d', bg: 'white', label: { en: '2D ASM BOM', vi: 'Bản vẽ lắp BOM' }, caption: { en: '2D Assembly drawing (MMGS) with auto-balloons & 20-item BOM', vi: 'Bản vẽ lắp 2D (MMGS) kèm Balloon & bảng kê BOM 20 mục' } }
           ],
           metrics: [
-            { label: { en: 'Configurations', vi: 'Cấu hình' }, value: '2 Modes', sub: 'Nozzle & Mop base' },
-            { label: { en: 'Interference', vi: 'Va chạm lắp ráp' }, value: '0', sub: 'Clearance verified' },
+            { label: { en: 'Configurations', vi: 'Cấu hình' }, value: { en: '2 Modes', vi: '2 chế độ' }, sub: { en: 'Nozzle & Mop base', vi: 'Đầu hút & Đế lau' } },
+            { label: { en: 'Interference', vi: 'Va chạm lắp ráp' }, value: '0', sub: { en: 'Clearance verified', vi: 'Đã kiểm tra khe hở' } },
             { label: { en: 'Neutral CAD', vi: 'Định dạng 3D' }, value: 'STEP', sub: 'AP214 (12.9 MB)' },
-            { label: { en: 'BOM Items', vi: 'Danh mục BOM' }, value: '20 Parts', sub: '2D Assembly + Balloon' }
+            { label: { en: 'BOM Items', vi: 'Danh mục BOM' }, value: { en: '20 Parts', vi: '20 chi tiết' }, sub: { en: '2D Assembly + Balloon', vi: 'Bản vẽ lắp 2D + Balloon' } }
           ],
           specs: [
             { k: { en: 'Assembly Scope', vi: 'Phạm vi lắp ráp' }, v: { en: 'Enclosure shells, handle, suction duct, mop base, swivel link, pins & filter', vi: 'Vỏ máy, tay cầm, ống hút, đế lau, khớp xoay, chốt khóa & lõi lọc' } },
@@ -1062,7 +1226,7 @@
           ],
           files: [
             { type: 'STEP', size: '12.9 MB', href: './assets/files/CC01_Handheld_Vacuum_Cleaner.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
-            { type: 'PNG', size: '138 KB', href: './assets/cc01_drawing.png', download: false, label: { en: '2D Assembly BOM (PNG)', vi: 'Bản vẽ lắp BOM (PNG)' } }
+            { type: 'PNG', size: '129 KB', href: './assets/cc01_drawing.png', download: false, label: { en: '2D Assembly BOM (PNG)', vi: 'Bản vẽ lắp BOM (PNG)' } }
           ]
         },
         {
@@ -1070,14 +1234,14 @@
           code: 'CC_02',
           category: 'cad',
           date: { en: '2026 (Academic)', vi: '2026 (Học thuật)' },
-          tags: ['SOLIDWORKS', 'Kinematics', '2D Drawings'],
+          tags: ['SOLIDWORKS', { en: 'Kinematics', vi: 'Động học' }, { en: '2D Drawings', vi: 'Bản vẽ 2D' }],
           title: {
             en: 'Mechanical End-Effector & Linkage Mechanism',
             vi: 'Cơ cấu chấp hành cuối & thanh nối cơ khí'
           },
           summary: {
             en: 'Compact mechanical linkage mechanism (jaws, mounting body, and linkage arms) validated for smooth kinematic motion and zero interference. Includes ISO 2768-mK 2D detail & assembly drawings with BOM and STEP model.',
-            vi: 'Cơ cấu thanh nối gọn nhẹ (ngàm kẹp, thân gá, tay đòn) kiểm tra động học trơn tru và zero interference. Đi kèm bản vẽ chi tiết & lắp ráp ISO 2768-mK có bảng BOM và file mô hình STEP.'
+            vi: 'Cơ cấu thanh nối gọn nhẹ (ngàm kẹp, thân gá, tay đòn) kiểm tra động học trơn tru và không va chạm. Đi kèm bản vẽ chi tiết & lắp ráp ISO 2768-mK có bảng BOM và file mô hình STEP.'
           },
           cover: './assets/cc02_linkage.png',
           gallery: [
@@ -1087,10 +1251,10 @@
             { src: './assets/cc02_asm_drawing.png', group: 'cad2d', bg: 'white', label: { en: '2D ASM BOM', vi: 'Bản vẽ lắp BOM' }, caption: { en: '2D Assembly drawing with balloons & Bill of Materials', vi: 'Bản vẽ lắp ráp 2D kèm Balloon & bảng kê BOM' } }
           ],
           metrics: [
-            { label: { en: 'Kinematic Fit', vi: 'Kiểm tra động học' }, value: 'Pass', sub: 'Zero interference' },
-            { label: { en: 'Tolerance Std', vi: 'Chuẩn dung sai' }, value: 'ISO 2768', sub: 'Class mK (MMGS)' },
+            { label: { en: 'Kinematic Fit', vi: 'Kiểm tra động học' }, value: { en: 'Pass', vi: 'Đạt' }, sub: { en: 'Zero interference', vi: 'Không va chạm' } },
+            { label: { en: 'Tolerance Std', vi: 'Chuẩn dung sai' }, value: 'ISO 2768', sub: { en: 'Class mK (MMGS)', vi: 'Cấp mK (MMGS)' } },
             { label: { en: 'Neutral CAD', vi: 'Định dạng 3D' }, value: 'STEP', sub: 'AP214 (568 KB)' },
-            { label: { en: '2D Drawings', vi: 'Bản vẽ 2D' }, value: '2 Sheets', sub: 'Link3b + Assembly BOM' }
+            { label: { en: '2D Drawings', vi: 'Bản vẽ 2D' }, value: { en: '2 Sheets', vi: '2 bản vẽ' }, sub: { en: 'Link3b + Assembly BOM', vi: 'Link3b + Lắp ráp BOM' } }
           ],
           specs: [
             { k: { en: 'Core Parts', vi: 'Chi tiết chính' }, v: { en: 'End_a, End_b, Link3b & mounting body (End Effector Part2)', vi: 'Ngàm End_a, End_b, thanh Link3b & thân gá Part2' } },
@@ -1100,8 +1264,8 @@
           ],
           files: [
             { type: 'STEP', size: '568 KB', href: './assets/files/CC02_Mechanical_End_Effector.STEP', download: true, label: { en: '3D Model (STEP AP214)', vi: 'Mô hình 3D (STEP AP214)' } },
-            { type: 'PNG', size: '76 KB', href: './assets/cc02_drawing.png', download: false, label: { en: 'Detail Link3b (PNG)', vi: 'Chi tiết Link3b (PNG)' } },
-            { type: 'PNG', size: '75 KB', href: './assets/cc02_asm_drawing.png', download: false, label: { en: '2D Assembly BOM (PNG)', vi: 'Bản vẽ lắp BOM (PNG)' } }
+            { type: 'PNG', size: '69 KB', href: './assets/cc02_drawing.png', download: false, label: { en: 'Detail Link3b (PNG)', vi: 'Chi tiết Link3b (PNG)' } },
+            { type: 'PNG', size: '73 KB', href: './assets/cc02_asm_drawing.png', download: false, label: { en: '2D Assembly BOM (PNG)', vi: 'Bản vẽ lắp BOM (PNG)' } }
           ]
         }
       ];
@@ -1111,6 +1275,24 @@
       let activeProjectId = null;
       let activeGalleryGroup = 'all';
       let activeFilteredIdx = 0;
+      let lastThumbsKey = '';
+      const preloadedImages = new Map();
+
+      function tVal(x) {
+        return (x && typeof x === 'object') ? (x[currentLang] || x.en || '') : (x ?? '');
+      }
+
+      function preloadProjectGallery(project) {
+        if (!project || !project.gallery) return;
+        project.gallery.forEach(g => {
+          if (!preloadedImages.has(g.src)) {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = g.src;
+            preloadedImages.set(g.src, img);
+          }
+        });
+      }
 
       // Lightbox state
       let lbOpen = false;
@@ -1189,9 +1371,9 @@
 
         projectsGrid.innerHTML = list.map(p => `
           <article class="card-surface group flex flex-col bg-white dark:bg-[#1e293b] rounded-xl overflow-hidden shadow-sm hover:shadow-xl dark:shadow-none dark:hover:shadow-2xl dark:hover:shadow-sky-950/30 ring-1 ring-slate-200/70 dark:ring-slate-700/40">
-            <button type="button" data-open="${p.id}" class="block w-full aspect-[16/9] bg-white overflow-hidden border-b border-slate-100 dark:border-slate-700/50 focus:outline-none">
-              <img src="${p.cover}" alt="${p.title[currentLang]}" loading="lazy"
-                class="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]" />
+            <button type="button" data-open="${p.id}" class="block w-full aspect-[16/9] bg-slate-200/90 p-3 overflow-hidden border-b border-slate-200/70 dark:border-slate-700/50 focus:outline-none">
+              <img src="${p.cover}" alt="${p.title[currentLang]}" loading="lazy" decoding="async"
+                class="w-full h-full object-contain rounded-lg mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]" />
             </button>
 
             <div class="flex flex-col flex-1 p-7 text-left">
@@ -1209,10 +1391,10 @@
               </p>
 
               <div class="flex flex-wrap gap-1.5 mb-6">
-                ${p.tags.map(tag => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300">${tag}</span>`).join('')}
+                ${p.tags.map(tag => `<span class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300">${tVal(tag)}</span>`).join('')}
               </div>
 
-              <div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700/50">
+              <div class="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700/50 flex flex-wrap items-center justify-between gap-3">
                 <button type="button" data-open="${p.id}"
                   class="inline-flex items-center gap-2 text-sm font-semibold accent-text hover:opacity-80 transition-opacity">
                   <span>${I18N[currentLang]['card.explore']}</span>
@@ -1221,6 +1403,10 @@
                     <path d="m13 5 7 7-7 7"></path>
                   </svg>
                 </button>
+                <a href="https://grabcad.com/minh.mai-14" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0284c7] dark:hover:text-[#38bdf8] transition-colors">
+                  <span>GrabCAD ↗</span>
+                </a>
               </div>
             </div>
           </article>
@@ -1299,32 +1485,43 @@
         counter.textContent = `${activeFilteredIdx + 1} / ${list.length}`;
 
         const thumbs = document.getElementById('modalThumbs');
-        thumbs.innerHTML = list.map((g, idx) => {
-          const isActive = idx === activeFilteredIdx;
-          const badgeColor = g.group === 'ansys'
-            ? 'text-sky-600 dark:text-sky-300'
-            : g.group === 'cad2d'
-              ? 'text-emerald-600 dark:text-emerald-300'
-              : 'text-slate-600 dark:text-slate-300';
-          return `
-            <button type="button" data-idx="${idx}"
-              class="flex flex-col rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800/80 transition-all text-left ${isActive
-                ? 'ring-2 ring-[#0284c7] dark:ring-[#38bdf8] opacity-100'
-                : 'ring-1 ring-slate-200 dark:ring-slate-700/60 opacity-75 hover:opacity-100'}">
-              <div class="w-full aspect-[16/10] ${g.bg === 'ansys' ? 'bg-slate-900/10 dark:bg-slate-900' : 'bg-white'} p-0.5 flex items-center justify-center">
-                <img src="${g.src}" alt="${g.label[currentLang]}" loading="lazy" class="w-full h-full object-contain" />
-              </div>
-              <span class="px-1.5 py-1 text-[10px] font-mono font-medium truncate w-full ${badgeColor}">${g.label[currentLang]}</span>
-            </button>
-          `;
-        }).join('');
+        const thumbsKey = `${project.id}:${activeGalleryGroup}:${currentLang}`;
+        if (thumbsKey !== lastThumbsKey) {
+          lastThumbsKey = thumbsKey;
+          thumbs.innerHTML = list.map((g, idx) => {
+            const isActive = idx === activeFilteredIdx;
+            const badgeColor = g.group === 'ansys'
+              ? 'text-sky-600 dark:text-sky-300'
+              : g.group === 'cad2d'
+                ? 'text-emerald-600 dark:text-emerald-300'
+                : 'text-slate-600 dark:text-slate-300';
+            return `
+              <button type="button" data-idx="${idx}"
+                class="flex flex-col rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800/80 transition-all text-left ${isActive
+                  ? 'ring-2 ring-[#0284c7] dark:ring-[#38bdf8] opacity-100'
+                  : 'ring-1 ring-slate-200 dark:ring-slate-700/60 opacity-75 hover:opacity-100'}">
+                <div class="w-full aspect-[16/10] ${g.bg === 'ansys' ? 'bg-slate-900/10 dark:bg-slate-900' : 'bg-white'} p-0.5 flex items-center justify-center">
+                  <img src="${g.src}" alt="${g.label[currentLang]}" decoding="async" class="w-full h-full object-contain" />
+                </div>
+                <span class="px-1.5 py-1 text-[10px] font-mono font-medium truncate w-full ${badgeColor}">${g.label[currentLang]}</span>
+              </button>
+            `;
+          }).join('');
 
-        thumbs.querySelectorAll('[data-idx]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            activeFilteredIdx = Number(btn.getAttribute('data-idx'));
-            renderModalGallery(project);
+          thumbs.querySelectorAll('[data-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeFilteredIdx = Number(btn.getAttribute('data-idx'));
+              renderModalGallery(project);
+            });
           });
-        });
+        } else {
+          thumbs.querySelectorAll('[data-idx]').forEach(btn => {
+            const isActive = Number(btn.getAttribute('data-idx')) === activeFilteredIdx;
+            btn.className = `flex flex-col rounded-lg overflow-hidden bg-slate-50 dark:bg-slate-800/80 transition-all text-left ${isActive
+              ? 'ring-2 ring-[#0284c7] dark:ring-[#38bdf8] opacity-100'
+              : 'ring-1 ring-slate-200 dark:ring-slate-700/60 opacity-75 hover:opacity-100'}`;
+          });
+        }
 
         if (lbOpen) {
           syncLightboxImage();
@@ -1338,9 +1535,9 @@
 
         document.getElementById('modalMetrics').innerHTML = project.metrics.map(m => `
           <div class="rounded-xl p-3.5 bg-slate-50 dark:bg-slate-800/70 ring-1 ring-slate-200/70 dark:ring-slate-700/50">
-            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">${m.label[currentLang]}</p>
-            <p class="text-base font-mono font-bold text-slate-900 dark:text-white">${m.value}</p>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${m.sub}</p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">${tVal(m.label)}</p>
+            <p class="text-base font-mono font-bold text-slate-900 dark:text-white">${tVal(m.value)}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${tVal(m.sub)}</p>
           </div>
         `).join('');
 
@@ -1387,9 +1584,11 @@
       function openModal(id) {
         const project = PROJECTS.find(p => p.id === id);
         if (!project) return;
+        preloadProjectGallery(project);
         activeProjectId = id;
         activeGalleryGroup = 'all';
         activeFilteredIdx = 0;
+        lastThumbsKey = '';
         populateModal(project);
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -1400,6 +1599,7 @@
         modal.classList.add('hidden');
         document.body.style.overflow = '';
         activeProjectId = null;
+        lastThumbsKey = '';
       }
 
       // Lightbox controls
